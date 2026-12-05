@@ -303,13 +303,37 @@
 .msr-root .nc-status { font-size: 15px; }
 .msr-root .nc-status b { color: var(--s3); }
 
+.article-entry .msr-root pre,
 .msr-root pre {
-  background: #0f172a; color: #e2e8f0; border-radius: 12px; padding: 16px 18px; overflow-x: auto;
-  font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13.5px; line-height: 1.65;
+  background: #0f172a;
+  color: #e2e8f0;
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 13.5px;
+  line-height: 1.65;
 }
-.msr-root pre .c { color: #94a3b8; }
-.msr-root code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .9em; background: #f1f5f9; padding: 1px 5px; border-radius: 5px; }
-.msr-root pre code { background: none; padding: 0; font-size: inherit; }
+.article-entry .msr-root pre .c,
+.msr-root pre .c {
+  color: #94a3b8;
+}
+.article-entry .msr-root code,
+.msr-root code {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: .9em;
+  background: #f1f5f9;
+  color: #1f2937;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+.article-entry .msr-root pre code,
+.msr-root pre code {
+  background: transparent;
+  color: #e2e8f0;
+  padding: 0;
+  font-size: inherit;
+}
 
 .msr-root table { border-collapse: collapse; width: 100%; margin: 16px 0; font-size: 15.5px; }
 .msr-root th, .msr-root td { border-bottom: 1px solid var(--line); padding: 9px 10px; text-align: left; vertical-align: top; }
@@ -401,6 +425,10 @@
   --line: #334155;
   --card: #161b22;
 }
+[data-theme="dark"] .msr-root .msr-lang-btn:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
 [data-theme="dark"] .msr-root .msr-lang-btn[aria-pressed="true"] {
   background: #e5e7eb;
   color: #0f172a;
@@ -413,10 +441,13 @@
   --line: #e5e7eb;
   --card: #ffffff;
 }
+[data-theme="dark"] .article-entry .msr-root code,
 [data-theme="dark"] .msr-root code {
   background: #1e293b;
   color: #e2e8f0;
 }
+[data-theme="dark"] .article-entry .msr-root pre code,
 [data-theme="dark"] .msr-root pre code {
-  background: none;
+  background: transparent;
+  color: #e2e8f0;
 }

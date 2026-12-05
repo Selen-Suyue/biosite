@@ -5,7 +5,7 @@ summary: '多流残差本质是低成本升维残差，从卷积视角打开读�
 cover: imgs/multi-stream-residuals-cover.png
 categories: ["journal"]
 tags: ["Research"]
-date: 2026-12-05
+date: 2026-11-06
 lastmod: 2026-12-05
 draft: false
 ---
