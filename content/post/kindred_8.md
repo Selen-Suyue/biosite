@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 8'
-cover: imgs/kindred_8.png
+cover: imgs/kindred_8.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-24

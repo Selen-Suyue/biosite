@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 7'
-cover: imgs/kindred_7.png
+cover: imgs/kindred_7.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-23

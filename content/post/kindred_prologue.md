@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Prologue'
-cover: imgs/kindred_prologue.png
+cover: imgs/kindred_prologue.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-16

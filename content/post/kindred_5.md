@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 5'
-cover: imgs/kindred_5.png
+cover: imgs/kindred_5.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-21

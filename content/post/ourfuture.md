@@ -1,6 +1,6 @@
 ---
 title: '猫的理想'
-cover: imgs/cat.jpg
+cover: imgs/cat.webp
 categories: ["journal"]
 tags: ["Robotics"]
 date: 2025-11-18

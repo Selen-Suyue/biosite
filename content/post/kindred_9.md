@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 9'
-cover: imgs/kindred_9.png
+cover: imgs/kindred_9.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-25

@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 2'
-cover: imgs/kindred_2.png
+cover: imgs/kindred_2.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-18

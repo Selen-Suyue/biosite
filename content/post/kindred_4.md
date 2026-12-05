@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 4'
-cover: imgs/kindred_4.png
+cover: imgs/kindred_4.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-20

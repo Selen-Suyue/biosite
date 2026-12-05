@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 10'
-cover: imgs/kindred_10.png
+cover: imgs/kindred_10.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-26

@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Epilogue'
-cover: imgs/kindred_epilogue.png
+cover: imgs/kindred_epilogue.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-29

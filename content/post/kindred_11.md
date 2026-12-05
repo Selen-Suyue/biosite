@@ -1,6 +1,6 @@
 ---
 title: 'Kindred Chapter 11'
-cover: imgs/kindred_11.png
+cover: imgs/kindred_11.webp
 categories: ["novel"]
 tags: ["kindred"]
 date: 2026-07-27
