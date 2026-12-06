@@ -2,7 +2,7 @@
 title: '猫的理想'
 cover: imgs/cat.webp
 categories: ["journal"]
-tags: ["Robotics"]
+tags: ["Research"]
 date: 2025-11-18
 lastmod: 2025-11-18
 ---

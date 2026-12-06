@@ -2,7 +2,7 @@
 title: 'Robotics has a long way'
 cover: images/covers/qingyin1.jpg
 categories: ["journal"]
-tags: ["Robotics"]
+tags: ["Research"]
 date: 2025-11-15
 lastmod: 2025-11-15
 ---
