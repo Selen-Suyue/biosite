@@ -1,0 +1,131 @@
+{{- /* Reusable scrolling photo wall with responsive WebP images and click-to-zoom lightbox. */ -}}
+{{- $title := .Get "title" | default "沿途剪影" -}}
+{{- $subtitle := .Get "subtitle" | default "悬停暂停 · 支持拖拽与点击查看大图" -}}
+{{- $lines := split (trim .Inner "\r\n ") "\n" -}}
+{{- $items := slice -}}
+{{- range $lines -}}
+  {{- $line := trim . " \t\r\n" -}}
+  {{- if $line -}}
+    {{- $parts := split $line "|" -}}
+    {{- $src := trim (index $parts 0) " \t" | strings.TrimPrefix "/" -}}
+    {{- $caption := "" -}}
+    {{- if gt (len $parts) 1 -}}
+      {{- $caption = trim (index $parts 1) " \t" -}}
+    {{- end -}}
+    {{- $image := resources.Get $src -}}
+    {{- if and $image (eq $image.ResourceType "image") -}}
+      {{- $variants := slice -}}
+      {{- $fallback := "" -}}
+      {{- range (slice 480 960) -}}
+        {{- $w := math.Min . $image.Width | int -}}
+        {{- $v := $image.Resize (printf "%dx webp q82" $w) -}}
+        {{- $variants = $variants | append (printf "%s %dw" $v.RelPermalink $v.Width) -}}
+        {{- if not $fallback }}{{ $fallback = $v.RelPermalink }}{{ end -}}
+      {{- end -}}
+      {{- $fullW := math.Min 1280 $image.Width | int -}}
+      {{- $full := $image.Resize (printf "%dx webp q84" $fullW) -}}
+      {{- $items = $items | append (dict
+        "src" $fallback
+        "srcset" (delimit ($variants | uniq) ", ")
+        "full" $full.RelPermalink
+        "width" $image.Width
+        "height" $image.Height
+        "caption" $caption
+      ) -}}
+    {{- else -}}
+      {{- errorf "photo_wall shortcode: missing image resource %q" $src -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- if gt (len $items) 0 -}}
+{{- if not (.Page.Scratch.Get "photo_wall_assets_loaded") -}}
+  {{- .Page.Scratch.Set "photo_wall_assets_loaded" true -}}
+  <link rel="stylesheet" href="{{ partial "site-asset.html" "site-css/photo-wall.css" }}" />
+{{- end -}}
+
+<section class="photo-wall" data-photo-wall aria-label="{{ $title }}">
+  <header class="photo-wall-header">
+    <div class="photo-wall-heading">
+      <h2>{{ $title }}</h2>
+      <p>{{ $subtitle }} · 共 {{ len $items }} 张</p>
+    </div>
+    <div class="photo-wall-controls" role="group" aria-label="照片墙控制">
+      <button type="button" class="photo-wall-btn" data-pw-prev aria-label="上一组照片" title="向前滑动">‹</button>
+      <button type="button" class="photo-wall-btn photo-wall-toggle" data-pw-toggle aria-pressed="false" aria-label="暂停滚动">暂停</button>
+      <button type="button" class="photo-wall-btn" data-pw-next aria-label="下一组照片" title="向后滑动">›</button>
+    </div>
+  </header>
+
+  <div class="photo-wall-viewport" data-pw-viewport tabindex="0" aria-label="滚动照片墙，可使用方向键或点击查看大图">
+    <div class="photo-wall-track" data-pw-track>
+      <div class="photo-wall-group" data-pw-group>
+        {{- range $i, $item := $items -}}
+        {{- $alt := $item.caption | default (printf "照片 %d" (add $i 1)) -}}
+        <figure class="photo-wall-card">
+          <button
+            type="button"
+            class="photo-wall-frame"
+            data-pw-open
+            data-pw-index="{{ $i }}"
+            data-pw-full="{{ $item.full }}"
+            data-pw-caption="{{ $item.caption }}"
+            aria-label="查看大图：{{ $alt }}"
+          >
+            <img
+              src="{{ $item.src }}"
+              srcset="{{ $item.srcset }}"
+              sizes="(max-width: 767px) 260px, 360px"
+              width="{{ $item.width }}"
+              height="{{ $item.height }}"
+              alt="{{ $alt }}"
+              loading="eager"
+              decoding="async"
+              draggable="false"
+            />
+            {{- with $item.caption -}}
+              <span class="photo-wall-caption">{{ . }}</span>
+            {{- end -}}
+          </button>
+        </figure>
+        {{- end -}}
+      </div>
+      <div class="photo-wall-group photo-wall-group-clone" aria-hidden="true">
+        {{- range $i, $item := $items -}}
+        <figure class="photo-wall-card">
+          <button
+            type="button"
+            class="photo-wall-frame"
+            data-pw-open
+            data-pw-index="{{ $i }}"
+            data-pw-full="{{ $item.full }}"
+            data-pw-caption="{{ $item.caption }}"
+            tabindex="-1"
+          >
+            <img
+              src="{{ $item.src }}"
+              srcset="{{ $item.srcset }}"
+              sizes="(max-width: 767px) 260px, 360px"
+              width="{{ $item.width }}"
+              height="{{ $item.height }}"
+              alt=""
+              loading="eager"
+              decoding="async"
+              draggable="false"
+            />
+            {{- with $item.caption -}}
+              <span class="photo-wall-caption">{{ . }}</span>
+            {{- end -}}
+          </button>
+        </figure>
+        {{- end -}}
+      </div>
+    </div>
+  </div>
+</section>
+
+{{- if not (.Page.Scratch.Get "photo_wall_script_loaded") -}}
+  {{- .Page.Scratch.Set "photo_wall_script_loaded" true -}}
+  <script src="{{ partial "site-asset.html" "site-js/photo-wall.js" }}" defer></script>
+{{- end -}}
+{{- end -}}
