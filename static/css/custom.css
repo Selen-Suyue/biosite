@@ -155,30 +155,71 @@ body.is-home #header::after {
   display: none;
 }
 
-/* Sinking atmospheric wallpaper: extends smoothly behind the frosted content sheet. */
+/* Sinking atmospheric wallpaper: soft tonal sakura mist + S-curve edge feathering (no duplicate-blur seam). */
 .hero-backdrop {
   position: absolute;
   top: 0;
   right: 0;
   left: 0;
   z-index: 0;
-  height: 700px;
+  height: 680px;
   overflow: hidden;
   pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 42% 88% at 22% 18%,
+      rgba(252, 206, 226, 0.50) 0%,
+      rgba(252, 224, 236, 0.18) 56%,
+      transparent 86%
+    ),
+    radial-gradient(
+      ellipse 46% 85% at 78% 16%,
+      rgba(242, 208, 228, 0.42) 0%,
+      rgba(246, 226, 238, 0.16) 56%,
+      transparent 86%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(252, 239, 245, 0.72) 0%,
+      rgba(250, 246, 248, 0.35) 58%,
+      transparent 100%
+    );
   -webkit-mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 60%,
-    rgba(0, 0, 0, 0.42) 84%,
+    #000 58%,
+    rgba(0, 0, 0, 0.38) 82%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
-    #000 60%,
-    rgba(0, 0, 0, 0.42) 84%,
+    #000 58%,
+    rgba(0, 0, 0, 0.38) 82%,
     transparent 100%
   );
+}
+
+:root[data-theme="dark"] .hero-backdrop {
+  background:
+    radial-gradient(
+      ellipse 42% 88% at 22% 18%,
+      rgba(136, 86, 112, 0.30) 0%,
+      rgba(92, 62, 78, 0.12) 56%,
+      transparent 86%
+    ),
+    radial-gradient(
+      ellipse 46% 85% at 78% 16%,
+      rgba(116, 78, 102, 0.24) 0%,
+      rgba(82, 58, 72, 0.10) 56%,
+      transparent 86%
+    ),
+    linear-gradient(
+      to bottom,
+      rgba(42, 34, 40, 0.65) 0%,
+      rgba(34, 32, 36, 0.25) 58%,
+      transparent 100%
+    );
 }
 
 .hero-backdrop::after {
@@ -190,32 +231,40 @@ body.is-home #header::after {
   pointer-events: none;
 }
 
-.hero-backdrop-wing {
-  position: absolute;
-  z-index: 0;
-  inset: -24px;
-}
-
 .hero-backdrop-core {
   position: absolute;
   top: 0;
   left: 50%;
   z-index: 1;
-  width: min(100%, 1000px);
+  width: min(100%, 1160px);
   height: 640px;
   transform: translateX(-50%);
   -webkit-mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 8%,
-    #000 92%,
+    rgba(0, 0, 0, 0.06) 2.5%,
+    rgba(0, 0, 0, 0.28) 6%,
+    rgba(0, 0, 0, 0.68) 9.5%,
+    #000 13%,
+    #000 73%,
+    rgba(0, 0, 0, 0.84) 80%,
+    rgba(0, 0, 0, 0.48) 87%,
+    rgba(0, 0, 0, 0.16) 93.5%,
+    rgba(0, 0, 0, 0.04) 97%,
     transparent 100%
   );
   mask-image: linear-gradient(
     to right,
     transparent 0%,
-    #000 8%,
-    #000 92%,
+    rgba(0, 0, 0, 0.06) 2.5%,
+    rgba(0, 0, 0, 0.28) 6%,
+    rgba(0, 0, 0, 0.68) 9.5%,
+    #000 13%,
+    #000 73%,
+    rgba(0, 0, 0, 0.84) 80%,
+    rgba(0, 0, 0, 0.48) 87%,
+    rgba(0, 0, 0, 0.16) 93.5%,
+    rgba(0, 0, 0, 0.04) 97%,
     transparent 100%
   );
 }
@@ -233,19 +282,8 @@ body.is-home #header::after {
   transition: filter 160ms ease;
 }
 
-#header .hero-backdrop-wing img {
-  object-position: center 12%;
-  filter: blur(24px) saturate(1.02) brightness(1.04);
-  opacity: 0.68;
-}
-
 #header .hero-backdrop-core img {
-  object-position: var(--site-banner-position, center 3%);
-}
-
-:root[data-theme="dark"] #header .hero-backdrop-wing img {
-  filter: blur(24px) saturate(0.9) brightness(0.45);
-  opacity: 0.62;
+  object-position: var(--site-banner-position, center 24%);
 }
 
 :root[data-theme="dark"] #header .hero-backdrop-core img {
@@ -1041,10 +1079,7 @@ body.kindred-toc-open { overflow: hidden; }
   html:has(body.is-kindred-page) { scroll-padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
 }
 
-@media (max-width: 1120px) {
-  .hero-backdrop-wing {
-    display: none;
-  }
+@media (max-width: 1160px) {
   .hero-backdrop-core {
     width: 100%;
     -webkit-mask-image: none;

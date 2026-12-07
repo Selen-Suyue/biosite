@@ -39,10 +39,10 @@ banner: "images/covers/guhechu.jpg"
 
 # 站点外观集中配置。更换壁纸后通常只需调整 position 和 height。
 appearance:
-  banner_position: "center 3%"        # 桌面端壁纸焦点（CSS object-position）
+  banner_position: "center 24%"       # 桌面端壁纸焦点（CSS object-position）
   banner_mobile_position: "35% 4%"    # 移动端壁纸焦点（保证人物头脸完整）
   banner_overlay: 0                   # 0（无遮罩）到 1（全黑），默认保持原画通透感
-  banner_height: "268px"              # 首页上方通透展示窗高度（正文紧接其下，不下沉）
+  banner_height: "278px"              # 首页上方通透展示窗高度（正文紧接其下，不下沉）
 # You can also write it in the form of the following url
 # banner: "https://example.com"
 
