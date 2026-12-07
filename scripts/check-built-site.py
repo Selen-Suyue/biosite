@@ -20,6 +20,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 REPO = Path(__file__).resolve().parents[1]
 FAVICON_BUDGET = 32 * 1024  # Multi-size ICO, comfortably below the old full-size artwork.
 SUMMARY_LIMIT = 110
+ENGLISH_SUMMARY_LIMIT = 190
 
 
 class Page(HTMLParser):
@@ -159,8 +160,12 @@ def main():
     for entry in entries:
         url = entry.get("url", "")
         summary = entry.get("summary", "")
-        check(isinstance(summary, str) and len(summary) <= SUMMARY_LIMIT,
-              "Search summary exceeds %d characters: %s" % (SUMMARY_LIMIT, url))
+        has_cjk = bool(re.search(r"[\u4e00-\u9fff]", summary[:80])) if isinstance(summary, str) else False
+        limit = SUMMARY_LIMIT if has_cjk else ENGLISH_SUMMARY_LIMIT
+        check(isinstance(summary, str) and bool(summary.strip()) and len(summary) <= limit,
+              "Search summary empty or exceeds %d characters: %s" % (limit, url))
+        check("Interactive Bilingual Edition" not in summary,
+              "Search summary leaked interactive chrome: %s" % url)
         path = local_path(url)
         if path is None or not path.is_file():
             check(False, "Indexed article does not exist locally: " + url)

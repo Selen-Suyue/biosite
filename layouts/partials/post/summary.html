@@ -1,5 +1,14 @@
-{{- $summary := .Summary -}}
+{{- $content := .Content -}}
 {{- if in (.Params.tags | default (slice)) "kindred" -}}
-  {{- $summary = replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" $summary -}}
+  {{- $content = replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" $content -}}
 {{- end -}}
-{{- return ($summary | plainify | htmlUnescape | truncate 100) -}}
+{{- if strings.Contains $content `class="msr-root"` -}}
+  {{- $content = replaceRE `(?s)^.*?</header>` "" $content -}}
+{{- end -}}
+{{- $content = replaceRE `(?s)<script\b[^>]*>.*?</script>` " " $content -}}
+{{- $content = replaceRE `(?s)<style\b[^>]*>.*?</style>` " " $content -}}
+{{- $content = replaceRE `(?i)</(?:p|div|li|blockquote|h[1-6]|section)>|<br\s*/?>` " " $content -}}
+{{- $text := $content | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $head := $text | truncate 80 -}}
+{{- $limit := cond (gt (len (findRE `\p{Han}` $head)) 0) 100 180 -}}
+{{- return ($text | truncate $limit) -}}

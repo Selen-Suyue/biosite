@@ -1,7 +1,5 @@
 ---
 title: 'A Few Thoughts on the Nature of Intelligence'
-description: 'Why I moved from embodied AI and visual generation toward language models and architecture research.'
-summary: 'Why I moved from embodied AI and visual generation toward language models and architecture research.'
 cover: imgs/nature-of-intelligence-cover.webp
 categories: ["journal"]
 tags: ["Research"]

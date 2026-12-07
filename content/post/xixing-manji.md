@@ -1,7 +1,5 @@
 ---
 title: '西行漫记'
-description: '一次从五道口出逃的西行：途经洛阳明堂天堂，回到西安的本科校园、城墙与护城河边，在旧友与诗句间重逢往事。'
-summary: '一次从五道口出逃的西行：途经洛阳明堂天堂，回到西安的本科校园、城墙与护城河边，在旧友与诗句间重逢往事。'
 cover: imgs/xixing-manji-cover.webp
 categories: ["journal"]
 tags: ["往事如烟"]
