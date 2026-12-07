@@ -37,11 +37,12 @@ subtitle: "铭刻时间的歌"
 # 本地图片示例：把图片放到 static/images/banner.jpg，然后填写 images/banner.jpg。
 banner: "images/covers/guhechu.jpg"
 
-# 站点外观集中配置。更换壁纸后通常只需调整 position 和 overlay。
+# 站点外观集中配置。更换壁纸后通常只需调整 position 和 height。
 appearance:
-  banner_position: "center 12%" # CSS object-position，例如 center、center top、50% 30%
-  banner_overlay: 0.22          # 0（无遮罩）到 1（全黑），用于保证标题清晰
-  banner_height: "240px"       # 支持 px、vh 等 CSS 单位
+  banner_position: "center 3%"        # 桌面端壁纸焦点（CSS object-position）
+  banner_mobile_position: "35% 4%"    # 移动端壁纸焦点（保证人物头脸完整）
+  banner_overlay: 0                   # 0（无遮罩）到 1（全黑），默认保持原画通透感
+  banner_height: "268px"              # 首页上方通透展示窗高度（正文紧接其下，不下沉）
 # You can also write it in the form of the following url
 # banner: "https://example.com"
 

@@ -19,7 +19,14 @@
 </div>
 <header id="header" aria-label="网站页头">
   {{- if .IsHome -}}
-    {{- partial "responsive-image.html" (dict "src" .Site.Params.banner "alt" "" "kind" "banner") -}}
+    <div class="hero-backdrop" aria-hidden="true">
+      <div class="hero-backdrop-wing">
+        {{- partial "responsive-image.html" (dict "src" .Site.Params.banner "alt" "" "kind" "banner") -}}
+      </div>
+      <div class="hero-backdrop-core">
+        {{- partial "responsive-image.html" (dict "src" .Site.Params.banner "alt" "" "kind" "banner") -}}
+      </div>
+    </div>
     <div id="header-outer">
       <div id="header-title">
         <span id="logo"><h1>{{ .Site.Title }}</h1></span>

@@ -25,9 +25,10 @@
     <link rel="stylesheet" href="{{ partial "site-asset.html" "site-css/custom.css" }}" />
     <style>
       :root {
-        --site-banner-position: {{ .Site.Params.appearance.banner_position | default "center" }};
-        --site-banner-overlay: {{ .Site.Params.appearance.banner_overlay | default 0.18 }};
-        --site-banner-height: {{ .Site.Params.appearance.banner_height | default "320px" }};
+        --site-banner-position: {{ .Site.Params.appearance.banner_position | default "center 3%" }};
+        --site-banner-mobile-position: {{ .Site.Params.appearance.banner_mobile_position | default "35% 4%" }};
+        --site-banner-overlay: {{ .Site.Params.appearance.banner_overlay | default 0 }};
+        --site-banner-height: {{ .Site.Params.appearance.banner_height | default "268px" }};
       }
     </style>
     {{- with .Site.Params.injector.head_end }}{{ . | safeHTML }}{{ end -}}
