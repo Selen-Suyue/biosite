@@ -6,7 +6,7 @@ const vm = require('node:vm');
 const assert = require('node:assert/strict');
 
 // Execute the production scripts against a minimal in-memory event/DOM fixture.
-// These checks cover asynchronous races, interaction state and navigation records.
+// These checks cover asynchronous races and interaction state.
 // CSS layout, browser focus behavior and real bfcache restoration need browser QA.
 class Events {
   constructor() { this.listeners = new Map(); }
@@ -72,11 +72,10 @@ class Document extends Events {
 function storage() { const map=new Map();return {getItem:k=>map.get(k)??null,setItem:(k,v)=>map.set(k,v),removeItem:k=>map.delete(k)}; }
 const document = new Document();
 const window = new Events();
-const location = new URL('https://example.test/biosite/page/2/');
-Object.assign(window,{document,location,scrollY:720,siteConfig:{base:'https://example.test/biosite/'},setTimeout,clearTimeout,matchMedia:()=>({matches:true,addEventListener(){}}),scrollTo({top}){window.scrollY=top;}});
-const localStorage=storage(),sessionStorage=storage();
+Object.assign(window, {document, setTimeout, clearTimeout, matchMedia: () => ({matches: true, addEventListener() {}})});
+const localStorage = storage();
 const animationFrames=[];
-const context=vm.createContext({document,window,location,localStorage,sessionStorage,URL,console,Promise,CustomEvent:class {constructor(type,options={}){this.type=type;Object.assign(this,options);}},MutationObserver:class {constructor(callback){this.callback=callback;}observe(){}},requestAnimationFrame:cb=>animationFrames.push(cb),setTimeout,clearTimeout});
+const context=vm.createContext({document,window,localStorage,URL,console,Promise,CustomEvent:class {constructor(type,options={}){this.type=type;Object.assign(this,options);}},MutationObserver:class {constructor(callback){this.callback=callback;}observe(){}},requestAnimationFrame:cb=>animationFrames.push(cb),setTimeout,clearTimeout});
 const element=(tag,id,cls,parent=document.body)=>{const el=document.createElement(tag);if(id)el.id=id;if(cls)el.className=cls;parent.append(el);return el;};
 const subnav=element('nav','sub-nav');
 const oldTheme=element('a',null,'nav-icon dark-mode-btn',subnav);
@@ -102,9 +101,6 @@ const panel=element('aside',null,'kindred-toc-panel',root);
 const tocClose=element('button',null,'kindred-toc-close',panel);tocClose.setAttribute('data-kindred-toc-close','');
 const chapterList=element('nav',null,'kindred-toc-list',panel);
 const chapter=element('a',null,'kindred-toc-link',chapterList);chapter.href='/biosite/post/kindred_1/';chapter.setAttribute('aria-current','page');
-const listing=element('div',null,'blog-list');
-const articleLink=element('a',null,null,listing);articleLink.href='https://example.test/biosite/post/research/';
-const back=element('a',null,'post-back-link');back.setAttribute('data-return-to-list','');back.href='/biosite/archives/';
 let resolveIndex;let fetchCount=0;
 context.fetch=()=>{fetchCount++;return new Promise(resolve=>{resolveIndex=()=>resolve({ok:true,json:async()=>[
   ...Array.from({length:14},(_,i)=>({title:'Kindred '+i,url:'/biosite/post/kindred_'+i+'/',date:'2026-07-20',content:'novel',summary:'长摘要 '.repeat(200)})),
@@ -144,28 +140,9 @@ const tick=async()=>{
   click(mask);assert.equal(menu.inert,true);assert.equal(toggle.getAttribute('aria-expanded'),'false');
   click(toggle);key('k',{ctrlKey:true});assert.equal(menu.inert,true);assert.equal(modal.inert,false);key('Escape');
   await tick();assert.equal(document.activeElement,document.getElementById('local-search-open'), 'queued focus must not enter a closed overlay');
-  click(articleLink);assert.equal(JSON.parse(sessionStorage.getItem('blog-return:/biosite/:article:/biosite/post/research/')).from,'/biosite/page/2/');
-  listing.remove();
-  location.pathname='/biosite/post/research/';
-  window.dispatchEvent({type:'pageshow',persisted:false});
-  assert.equal(back.href,'/biosite/page/2/');
-  // A -> B -> browser Back to A must keep A's original list context.
-  const nextArticle=element('a');
-  nextArticle.href='/biosite/post/another/';
-  click(nextArticle);
-  location.pathname='/biosite/post/another/';
-  window.dispatchEvent({type:'pageshow',persisted:false});
-  assert.equal(back.href,'/biosite/page/2/');
-  location.pathname='/biosite/post/research/';
-  window.dispatchEvent({type:'pageshow',persisted:true});
-  assert.equal(back.href,'/biosite/page/2/');
-  click(back);location.pathname='/biosite/page/2/';window.scrollY=0;window.dispatchEvent({type:'pageshow',persisted:false});await tick();assert.equal(window.scrollY,720);
-  window.scrollY=555;window.dispatchEvent({type:'pageshow',persisted:true});await tick();
-  assert.equal(window.scrollY,555, 'normal browser Back keeps its native scroll restoration');
-  const snapshot=sessionStorage.getItem('blog-return:/biosite/:article:/biosite/post/research/');const external=element('a');external.href='https://outside.test/post/';click(external);assert.equal(sessionStorage.getItem('blog-return:/biosite/:article:/biosite/post/research/'),snapshot);
   const theme=document.querySelector('.dark-mode-btn');assert.equal(theme.tagName,'BUTTON');click(theme);assert.equal(localStorage.getItem('dark_mode'),'true');assert.equal(document.documentElement.getAttribute('data-theme'),'dark');
   assert.equal(commentMessages.at(-1).origin,'https://giscus.app');
   assert.equal(commentMessages.at(-1).message.giscus.setConfig.theme,'dark');
   document.documentElement.removeAttribute('data-theme');window.dispatchEvent({type:'pageshow',persisted:true});assert.equal(document.documentElement.getAttribute('data-theme'),'dark');
-  console.log('PASS: delayed-search race, single fetch, load-more, excerpt bound, search focus loop, result close, modal exclusivity, deferred focus and focus restore, legacy menu listener removal, menu state sync, article-chain Back and list pagination/scroll restore, external-link isolation, native theme button, stored-theme restoration, Giscus theme synchronization.');
+  console.log('PASS: delayed-search race, single fetch, load-more, excerpt bound, search focus loop, result close, modal exclusivity, deferred focus and focus restore, legacy menu listener removal, menu state sync, native theme button, stored-theme restoration, Giscus theme synchronization.');
 })().catch(error=>{console.error(error);process.exitCode=1;});

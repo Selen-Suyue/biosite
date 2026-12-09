@@ -2,7 +2,7 @@
   {{- $title := partial "post/display-title.html" . -}}
   {{- $isKindred := in (.Params.tags | default (slice)) "kindred" -}}
   <nav class="page-context" aria-label="文章位置">
-    <a class="post-back-link" data-return-to-list href="{{ "archives/" | relURL }}">← 返回文章列表</a>
+    <a class="post-back-link" href="{{ .Site.Home.RelPermalink }}">← 返回博客首页</a>
     {{- if $isKindred -}}
       {{- with .Site.GetPage "/post/kindred_prologue" -}}
         <a href="{{ .RelPermalink }}">Kindred · 从序章开始</a>

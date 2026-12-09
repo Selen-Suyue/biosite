@@ -173,6 +173,9 @@ def main():
         page = Page(path)
         pages[url] = page
         check(page.h1_count == 1, "Expected one H1 in " + url)
+        home_links = [link.get("href") for link in page.links
+                      if "post-back-link" in link.get("class", "").split()]
+        check(home_links == [base_path], "Expected one article return link to the blog home in " + url)
         duplicates = [key for key, count in Counter(page.ids).items() if count > 1]
         check(not duplicates, "Duplicate IDs in %s: %s" % (url, duplicates))
 
