@@ -1,0 +1,146 @@
+{{- with .Params.bgm -}}
+  {{- $src := "" -}}
+  {{- $title := "" -}}
+  {{- $artist := "" -}}
+  {{- $loop := true -}}
+  {{- $autoplay := true -}}
+  {{- if reflect.IsMap . -}}
+    {{- $src = .src | default "" -}}
+    {{- $title = .title | default "" -}}
+    {{- $artist = .artist | default "" -}}
+    {{- if isset . "loop" }}{{ $loop = .loop }}{{ end -}}
+    {{- if isset . "autoplay" }}{{ $autoplay = .autoplay }}{{ end -}}
+  {{- else -}}
+    {{- $src = printf "%v" . -}}
+  {{- end -}}
+  {{- if $src -}}
+    {{- $url := $src -}}
+    {{- if not (or (strings.HasPrefix $src "http://") (strings.HasPrefix $src "https://")) -}}
+      {{- $url = strings.TrimPrefix "/" $src | relURL -}}
+    {{- end -}}
+    {{- if not $title -}}
+      {{- $base := path.Base $src -}}
+      {{- $title = strings.TrimSuffix (path.Ext $base) $base -}}
+    {{- end -}}
+    {{- $label := cond (ne $artist "") (printf "%s · %s" $title $artist) $title -}}
+    <link rel="stylesheet" href="{{ partial "site-asset.html" "site-css/post-bgm.css" }}" />
+    <section
+      class="post-bgm"
+      data-post-bgm
+      data-title="{{ $title }}"
+      data-artist="{{ $artist }}"
+      data-autoplay="{{ if $autoplay }}true{{ else }}false{{ end }}"
+      aria-label="背景音乐：{{ $label }}"
+    >
+      <audio
+        class="post-bgm-audio"
+        data-bgm-audio
+        src="{{ $url }}"
+        preload="metadata"
+        {{ if $loop }}loop{{ end }}
+      ></audio>
+
+      <div class="post-bgm-card" data-bgm-card>
+        <button
+          type="button"
+          class="post-bgm-toggle"
+          data-bgm-toggle
+          aria-pressed="false"
+          aria-label="播放背景音乐：{{ $label }}"
+          title="播放 / 暂停"
+        >
+          <span class="post-bgm-ring" aria-hidden="true"></span>
+          <svg class="post-bgm-icon post-bgm-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.2 5.6a.9.9 0 0 1 1.37-.77l9.2 5.9a.9.9 0 0 1 0 1.54l-9.2 5.9A.9.9 0 0 1 8.2 17.4V5.6z" fill="currentColor" />
+          </svg>
+          <svg class="post-bgm-icon post-bgm-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor" />
+            <rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor" />
+          </svg>
+        </button>
+
+        <div class="post-bgm-main">
+          <div class="post-bgm-meta">
+            <span class="post-bgm-kicker">BGM</span>
+            <span class="post-bgm-track" title="{{ $label }}">
+              <strong>{{ $title }}</strong>
+              {{- with $artist }}<span class="post-bgm-artist"> · {{ . }}</span>{{ end -}}
+            </span>
+            <span class="post-bgm-time" data-bgm-time aria-live="off">0:00 / --:--</span>
+          </div>
+          <div class="post-bgm-progress-row">
+            <input
+              type="range"
+              class="post-bgm-seek"
+              data-bgm-seek
+              min="0"
+              max="1000"
+              value="0"
+              step="1"
+              aria-label="音乐播放进度"
+              disabled
+            />
+          </div>
+        </div>
+
+        <div class="post-bgm-actions">
+          <button
+            type="button"
+            class="post-bgm-action-btn{{ if $loop }} is-active{{ end }}"
+            data-bgm-loop
+            aria-pressed="{{ if $loop }}true{{ else }}false{{ end }}"
+            aria-label="单曲循环"
+            title="单曲循环"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M17 2l3.5 3.5L17 9M4 11V9a4 4 0 0 1 4-4h12.5M7 22l-3.5-3.5L7 15M20 13v2a4 4 0 0 1-4 4H3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="post-bgm-action-btn"
+            data-bgm-mute
+            aria-pressed="false"
+            aria-label="静音"
+            title="静音 / 取消静音"
+          >
+            <svg class="post-bgm-vol-on" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.3 5.8a9 9 0 0 1 0 12.4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="post-bgm-vol-off" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5zM21 9l-6 6M15 9l6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="post-bgm-floating" data-bgm-floating hidden aria-hidden="true">
+        <button
+          type="button"
+          class="post-bgm-floating-toggle"
+          data-bgm-floating-toggle
+          aria-pressed="false"
+          aria-label="播放或暂停背景音乐"
+          title="播放 / 暂停"
+        >
+          <svg class="post-bgm-icon post-bgm-icon-play" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M8.2 5.6a.9.9 0 0 1 1.37-.77l9.2 5.9a.9.9 0 0 1 0 1.54l-9.2 5.9A.9.9 0 0 1 8.2 17.4V5.6z" fill="currentColor" />
+          </svg>
+          <svg class="post-bgm-icon post-bgm-icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+            <rect x="6.5" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor" />
+            <rect x="13.7" y="5.5" width="3.8" height="13" rx="1.2" fill="currentColor" />
+          </svg>
+        </button>
+        <span class="post-bgm-floating-title">{{ $title }}</span>
+        <button
+          type="button"
+          class="post-bgm-floating-close"
+          data-bgm-floating-close
+          aria-label="收起悬浮播放器"
+          title="收起悬浮条"
+        >×</button>
+      </div>
+    </section>
+    <script src="{{ partial "site-asset.html" "site-js/post-bgm.js" }}" defer></script>
+  {{- end -}}
+{{- end -}}

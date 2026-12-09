@@ -37,6 +37,8 @@
       </div>
     </header>
 
+    {{- partial "post/bgm.html" . -}}
+
     <div class="post-page-content article-entry" itemprop="articleBody">
       {{- $content := .Content -}}
       {{- if $isKindred -}}
