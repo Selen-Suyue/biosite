@@ -809,6 +809,7 @@ function renderLedgers() {
         <div class="fs-kicker">${h.kicker}</div>
         <div class="fs-subtitle">${h.subtitle}</div>
         <div class="fs-byline">${h.byline}</div>
+        ${h.repo_html ? `<div class="repo-banner">${h.repo_html}</div>` : ""}
       `;
 
       const remap = (html) => html
