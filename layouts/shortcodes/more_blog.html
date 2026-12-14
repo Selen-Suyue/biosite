@@ -5,18 +5,18 @@
     <div class="mo-header-top">
       <div class="mo-kicker" id="mo-kicker">Research Note</div>
       <div class="mo-lang" role="group" aria-label="Language">
-        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
-        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
       </div>
     </div>
-    <nav class="mo-nav" id="mo-nav" aria-label="文章目录"></nav>
+    <nav class="mo-nav" id="mo-nav" aria-label="Contents"></nav>
     <div class="mo-repo-banner" id="mo-repo-banner">
       <span class="mo-repo-badge">Code</span>
       <a class="mo-repo-link" href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener">github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more</a>
     </div>
   </div>
   {{- range $i, $lang := slice "zh" "en" -}}
-    <div class="mo-copy" lang="{{ $lang }}" {{ if $i }}hidden{{ end }}>
+    <div class="mo-copy" lang="{{ $lang }}" {{ if eq $lang "zh" }}hidden{{ end }}>
       {{- $body := $.Page.RenderString (dict "display" "block") (index $text $i) -}}
       {{- $body | replaceRE `<p>@@(kernels|results|trend|probes|rankdata|phase|clusters|intervention)@@</p>` `<div class="mo-wide"><div class="mo-slot" data-figure="$1"></div></div>` | replaceRE `<p>@@([a-z]+)@@</p>` `<div class="mo-slot" data-figure="$1"></div>` | safeHTML -}}
     </div>

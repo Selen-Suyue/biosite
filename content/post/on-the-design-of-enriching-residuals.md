@@ -6,7 +6,7 @@ tags: ["Research"]
 date: 2026-12-14T14:20:00+08:00
 lastmod: 2026-12-14T17:30:00+08:00
 draft: false
-summary: '从多流残差的分组一维卷积视角出发，系统记录多通道残差门控（MoRE）的跨尺度实验、有效组数与低秩谱分析、写门粒度边界及子层读写分工。'
+summary: 'From a grouped 1D convolution view of multi-stream residuals, this note systematically studies Multi-channel Residual Enrichment (MoRE) across scales, effective group count and low-rank spectra, write-gate granularity boundaries, and sublayer read/write specialization.'
 ---
 
 {{< more_blog >}}

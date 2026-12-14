@@ -31,7 +31,7 @@
   const num = (n, i = 2) => n == null ? '—' : fmt(n, i);
   const seq = n => Array.from({ length: n }, (_, i) => i);
 
-  let lang = 'zh';
+  let lang = 'en';
   let copy = null;
   let timer = null;
   let kernelObs = null;
@@ -2189,7 +2189,7 @@
     const baseAnchor = u.hash.slice(1).replace(/-en$/, '');
     if (NAV_ITEMS.some(([id]) => id === baseAnchor)) u.hash = nowID(baseAnchor);
     if (push) {
-      if (lang === 'en') u.searchParams.set('lang', 'en');
+      if (lang === 'zh') u.searchParams.set('lang', 'zh');
       else u.searchParams.delete('lang');
       try { history.replaceState(null, '', u); } catch {}
     }
@@ -2211,6 +2211,10 @@
   });
 
   const qp = new URL(location.href);
-  setLanguage(qp.searchParams.get('lang') === 'en' || (!qp.searchParams.has('lang') && location.hash.endsWith('-en')) ? 'en' : 'zh');
-  if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  setLanguage(qp.searchParams.get('lang') === 'zh' ? 'zh' : 'en');
+  if (location.hash) {
+    const raw = location.hash.slice(1);
+    const target = document.getElementById(nowID(raw.replace(/-en$/, ''))) || document.getElementById(raw);
+    if (target) requestAnimationFrame(() => target.scrollIntoView());
+  }
 })();
