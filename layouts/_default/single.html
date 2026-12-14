@@ -24,7 +24,9 @@
         {{- if ne (.Lastmod.Format "2006-01-02") (.Date.Format "2006-01-02") -}}
           <span>更新于 {{ .Lastmod.Format "2006-01-02" }}</span>
         {{- end -}}
-        <span>约 {{ .ReadingTime }} 分钟</span>
+        {{- $rtZh := partial "post/reading-time.html" (dict "page" . "lang" "zh") -}}
+        {{- $rtEn := partial "post/reading-time.html" (dict "page" . "lang" "en") -}}
+        <span class="post-reading-time" data-rt-zh="{{ $rtZh }}" data-rt-en="{{ $rtEn }}">约 {{ $rtZh }} 分钟</span>
       </div>
       <h1 itemprop="headline">{{ $title }}</h1>
       <div class="post-page-taxonomy">

@@ -1,0 +1,106 @@
+{{- /*
+  Scientifically calibrated global reading-time estimator (returns integer minutes >= 1).
+  Grounded in empirical silent-reading rates (Trauzettel-Klosinski & Dietz 2012; Brysbaert 2019):
+    - Average Chinese word ≈ 1.8 characters; silent reading ≈ 250-280 words/min ≈ 450-500 chars/min
+      -> 500 CJK chars/min for essays/fiction; 420 CJK chars/min for dense Research posts.
+    - English silent reading ≈ 240-260 words/min for essays/fiction; 220 words/min for Research posts.
+      When short English/code identifiers appear inside Chinese prose, read at 320 tokens/min.
+    - Visual allowance: +0.15 min (9s) per plain image (cap 1.5 min); +0.30 min (18s) per interactive
+      research figure/chart (cap 2.5 min).
+  Handles standard Markdown, dual-language HTML panels (msr-root, more-blog), and JSON-hydrated
+  bilingual shortcodes (fs-root / fs-i18n-json).
+*/ -}}
+{{- $page := . -}}
+{{- $lang := "zh" -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- $lang = .lang | default "zh" -}}
+{{- end -}}
+
+{{- if and (eq $lang "zh") $page.Params.readingTime -}}
+  {{- return (int $page.Params.readingTime) -}}
+{{- else if and (eq $lang "en") $page.Params.readingTimeEn -}}
+  {{- return (int $page.Params.readingTimeEn) -}}
+{{- end -}}
+
+{{- $raw := $page.Content -}}
+{{- $scope := $raw -}}
+{{- $imgCount := 0 -}}
+{{- $figCount := 0 -}}
+
+{{- /* 1. JSON-hydrated Thinking Fast and Slow shortcode (fs-i18n-json) */ -}}
+{{- if strings.Contains $raw `id="fs-i18n-json"` -}}
+  {{- $m := findRESubmatch `(?s)<script[^>]*id="fs-i18n-json"[^>]*>(.*?)</script>` $raw 1 -}}
+  {{- if gt (len $m) 0 -}}
+    {{- $jsonStr := index (index $m 0) 1 -}}
+    {{- $i18n := transform.Unmarshal $jsonStr -}}
+    {{- $bucket := index $i18n $lang | default (index $i18n "zh") -}}
+    {{- $buf := slice -}}
+    {{- if reflect.IsMap $bucket -}}
+      {{- range $k, $v := $bucket -}}
+        {{- if and (strings.HasSuffix $k "_html") (printf "%T" $v | eq "string") -}}
+          {{- $buf = $buf | append $v -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $scope = delimit $buf "\n" -}}
+    {{- $figCount = len (findRE `class="fig-block"` $scope) -}}
+  {{- end -}}
+
+{{- /* 2. Bilingual Multi-Stream Residuals shortcode (msr-panel) */ -}}
+{{- else if strings.Contains $raw `class="msr-panel"` -}}
+  {{- $parts := split $raw `<div class="msr-panel" data-lang="zh"` -}}
+  {{- if eq $lang "en" -}}
+    {{- $scope = index $parts 0 -}}
+  {{- else if gt (len $parts) 1 -}}
+    {{- $scope = index $parts 1 -}}
+  {{- end -}}
+  {{- $figCount = len (findRE `class="figure"` $scope) -}}
+
+{{- /* 3. Bilingual MoRE shortcode (mo-copy) */ -}}
+{{- else if strings.Contains $raw `class="mo-copy"` -}}
+  {{- $parts := split $raw `<div class="mo-copy" lang="en"` -}}
+  {{- if eq $lang "en" -}}
+    {{- if gt (len $parts) 1 -}}
+      {{- $scope = index $parts 1 -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $scope = index $parts 0 -}}
+  {{- end -}}
+  {{- $figCount = len (findRE `data-figure="(?:kernels|results|trend|probes|gr|phase|clusters|intervention)"` $scope) -}}
+
+{{- /* 4. Standard Markdown post */ -}}
+{{- else -}}
+  {{- $imgCount = len (findRE `<img\b` $scope) -}}
+{{- end -}}
+
+{{- /* Strip non-prose markup before word counting */ -}}
+{{- $clean := $scope -}}
+{{- $clean = replaceRE `(?s)<script\b[^>]*>.*?</script>` " " $clean -}}
+{{- $clean = replaceRE `(?s)<style\b[^>]*>.*?</style>` " " $clean -}}
+{{- $clean = replaceRE `(?s)<svg\b[^>]*>.*?</svg>` " " $clean -}}
+{{- $clean = replaceRE `(?s)<pre\b[^>]*>.*?</pre>` " " $clean -}}
+{{- $clean = replaceRE `(?i)</(?:p|div|li|blockquote|h[1-6]|td|th|dt|dd|section)>|<br\s*/?>` " " $clean -}}
+{{- $text := $clean | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+
+{{- $cjkCount := len (findRE `\p{Han}` $text) -}}
+{{- $enWords := len (findRE `[A-Za-z]{2,}(?:['’-][A-Za-z]+)*` $text) -}}
+
+{{- $tags := $page.Params.tags | default (slice) -}}
+{{- $isResearch := or (in $tags "Research") (strings.Contains $raw "fs-root") (strings.Contains $raw "msr-root") (strings.Contains $raw "more-blog") -}}
+{{- $isMostlyCJK := gt $cjkCount (mul $enWords 2) -}}
+
+{{- $cjkRate := cond $isResearch 420.0 500.0 -}}
+{{- $enRate := cond $isMostlyCJK 320.0 (cond $isResearch 220.0 250.0) -}}
+
+{{- $imgMin := mul (float $imgCount) 0.15 -}}
+{{- if gt $imgMin 1.5 -}}{{- $imgMin = 1.5 -}}{{- end -}}
+{{- $figMin := mul (float $figCount) 0.30 -}}
+{{- if gt $figMin 2.5 -}}{{- $figMin = 2.5 -}}{{- end -}}
+
+{{- $mins := add (add (div (float $cjkCount) $cjkRate) (div (float $enWords) $enRate)) (add $imgMin $figMin) -}}
+{{- $rounded := int (math.Round $mins) -}}
+{{- if lt $rounded 1 -}}
+  {{- $rounded = 1 -}}
+{{- end -}}
+{{- return $rounded -}}

@@ -20,6 +20,6 @@
         </div>
       {{- end -}}
     </div>
-    <span class="post-row-reading">约 {{ .ReadingTime }} 分钟</span>
+    <span class="post-row-reading">约 {{ partial "post/reading-time.html" (dict "page" . "lang" "zh") }} 分钟</span>
   </a>
 </article>

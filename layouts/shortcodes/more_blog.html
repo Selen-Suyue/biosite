@@ -1,0 +1,23 @@
+{{- $text := split .Inner "@@english@@" -}}
+<link rel="stylesheet" href="{{ partial "site-asset.html" "site-css/more-blog.css" }}">
+<div id="more-blog">
+  <div class="mo-header">
+    <div class="mo-header-top">
+      <div class="mo-kicker" id="mo-kicker">Research Note</div>
+      <div class="mo-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="zh" aria-pressed="true">中文</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+    <nav class="mo-nav" id="mo-nav" aria-label="文章目录"></nav>
+  </div>
+  {{- range $i, $lang := slice "zh" "en" -}}
+    <div class="mo-copy" lang="{{ $lang }}" {{ if $i }}hidden{{ end }}>
+      {{- $body := $.Page.RenderString (dict "display" "block") (index $text $i) -}}
+      {{- $body | replaceRE `<p>@@(kernels|results|trend|probes|rankdata|phase|clusters|intervention)@@</p>` `<div class="mo-wide"><div class="mo-slot" data-figure="$1"></div></div>` | replaceRE `<p>@@([a-z]+)@@</p>` `<div class="mo-slot" data-figure="$1"></div>` | safeHTML -}}
+    </div>
+  {{- end -}}
+  <script id="more-data" type="application/json">{{ (resources.Get "more/experiments.json").Content | safeJS }}</script>
+  <div class="mo-tooltip" id="mo-tip" role="tooltip"></div>
+</div>
+<script src="{{ partial "site-asset.html" "site-js/more-blog.js" }}" defer></script>
