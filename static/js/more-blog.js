@@ -2176,6 +2176,14 @@
     ).join('');
     nav.setAttribute('aria-label', tr('文章目录', 'Contents'));
 
+    const repoBanner = $('#mo-repo-banner');
+    if (repoBanner) {
+      repoBanner.innerHTML = tr(
+        '<span class="mo-repo-badge">Code Available</span><span>官方代码与评测记录已并入 NextTransformer 主仓库：<a href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener">github.com/Interactive-Active-AI/NextTransformer</a>（<a href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener"><code>moe/methods/more</code></a> · <a href="https://interactive-active-ai.github.io/NextTransformer/#leaderboard?track=d768-240tpp" target="_blank" rel="noopener">d768 榜单</a> · <a href="https://interactive-active-ai.github.io/NextTransformer/#leaderboard?track=d1024-240tpp" target="_blank" rel="noopener">d1024 榜单</a>）</span>',
+        '<span class="mo-repo-badge">Code Available</span><span>Code and audited records are available in the official NextTransformer repository: <a href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener">github.com/Interactive-Active-AI/NextTransformer</a> (<a href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener"><code>moe/methods/more</code></a> · <a href="https://interactive-active-ai.github.io/NextTransformer/#leaderboard?track=d768-240tpp" target="_blank" rel="noopener">d768 Leaderboard</a> · <a href="https://interactive-active-ai.github.io/NextTransformer/#leaderboard?track=d1024-240tpp" target="_blank" rel="noopener">d1024 Leaderboard</a>)</span>'
+      );
+    }
+
     const rtEl = document.querySelector('.post-reading-time');
     if (rtEl) {
       const mZh = rtEl.dataset.rtZh || '13';

@@ -10,6 +10,10 @@
       </div>
     </div>
     <nav class="mo-nav" id="mo-nav" aria-label="文章目录"></nav>
+    <div class="mo-repo-banner" id="mo-repo-banner">
+      <span class="mo-repo-badge">Code Available</span>
+      <span>官方代码与评测记录已并入 NextTransformer 主仓库：<a href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener">github.com/Interactive-Active-AI/NextTransformer</a>（<a href="https://github.com/Interactive-Active-AI/NextTransformer/tree/main/moe/methods/more" target="_blank" rel="noopener"><code>moe/methods/more</code></a> · <a href="https://interactive-active-ai.github.io/NextTransformer/#leaderboard?track=d768-240tpp" target="_blank" rel="noopener">d768 榜单</a> · <a href="https://interactive-active-ai.github.io/NextTransformer/#leaderboard?track=d1024-240tpp" target="_blank" rel="noopener">d1024 榜单</a>）</span>
+    </div>
   </div>
   {{- range $i, $lang := slice "zh" "en" -}}
     <div class="mo-copy" lang="{{ $lang }}" {{ if $i }}hidden{{ end }}>
