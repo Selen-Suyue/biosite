@@ -13,7 +13,7 @@ summary: '从多流残差的分组一维卷积视角出发，系统记录多通�
 
 ## 引子 {#moc}
 
-这段时间一直在思考如何进一步丰富残差表示（Enriching Residuals）。起点是此前注意到 Multi-Stream Residuals 可以从升维与卷积的视角统一理解，相关推导记录在 [MoC Blog](https://selen-suyue.github.io/biosite/post/multi-stream-residuals-convolution-view/) 和 [Residual Expressivity](https://iclr-blogposts.github.io/2027/blog/residual-dimensionality-expressivity/) 中。顺着这条脉络，我们做了一系列对比与消融实验，整体效果比较好，但也清楚目前观察到的经验规律仍偏局部，凭现有的算力规模还不足以归纳出统一的外推法则，因此先将这一阶段的实验与分析如实整理在这篇笔记里。回到 Bitter Lesson 的基本视角：**提升模型的表达能力与维持优化过程的稳定之间始终存在权衡，本文探讨的核心正是如何在多流残差中找到这一平衡点。**
+这段时间一直在思考如何进一步丰富残差表示（Enriching Residuals）。起点是此前注意到 Multi-Stream Residuals 可以从升维与卷积的视角统一理解，相关推导记录在 [MoC Blog](https://selen-suyue.github.io/biosite/post/multi-stream-residuals-convolution-view/) 和 [Residual Expressivity](https://iclr-blogposts.github.io/2027/blog/residual-dimensionality-expressivity/) 中。顺着这条脉络，我们做了一系列对比与消融实验，整体效果比较好，但是规律比较零散，凭现有的算力规模还不足以归纳出统一的外推法则，因此先将这一阶段的实验与分析如实整理在这篇笔记里。回到 Bitter Lesson 的基本视角：**提升模型的表达能力与维持优化过程的稳定之间始终存在权衡，本文探讨的核心正是如何在多流残差中找到这一平衡点。**
 
 > **碎碎念**：唉，这段时间的滋味真是苦涩的柠檬香。《霍乱时期的爱情》写，不知为何，苦杏仁的香味总让他想到爱情受阻后的命运；我的 research 受阻，大概就是这样苦涩的柠檬香了。
 
@@ -136,7 +136,7 @@ summary: '从多流残差的分组一维卷积视角出发，系统记录多通�
 
 ## Prologue {#moc-en}
 
-I have been exploring how to enrich residual representations for some time, starting from the dimensionality-expansion and convolution perspective on Multi-Stream Residuals discussed in the [MoC Blog](https://selen-suyue.github.io/biosite/post/multi-stream-residuals-convolution-view/?lang=en) and [Residual Expressivity](https://iclr-blogposts.github.io/2027/blog/residual-dimensionality-expressivity/). Following that line of thought, we ran a systematic set of experiments and ablations with solid overall gains. At the same time, the empirical patterns we observe remain localized, and our current compute budget is not yet sufficient to establish a unified scaling law, so this note records our findings and analyses as they stand. Guided by the Bitter Lesson from the outset: **expanding a model’s expressivity and maintaining stable optimization naturally involve a trade-off, and finding where that balance sits in multi-stream residuals is the central focus of this work.**
+I have been exploring how to enrich residual representations for some time, starting from the dimensionality-expansion and convolution perspective on Multi-Stream Residuals discussed in the [MoC Blog](https://selen-suyue.github.io/biosite/post/multi-stream-residuals-convolution-view/?lang=en) and [Residual Expressivity](https://iclr-blogposts.github.io/2027/blog/residual-dimensionality-expressivity/). Following that line of thought, we ran a systematic set of experiments and ablations with solid overall gains. At the same time, the empirical patterns we observe remain fairly scattered, and our current compute budget is not yet sufficient to establish a unified scaling law, so this note records our findings and analyses as they stand. Guided by the Bitter Lesson from the outset: **expanding a model’s expressivity and maintaining stable optimization naturally involve a trade-off, and finding where that balance sits in multi-stream residuals is the central focus of this work.**
 
 > **Aside**: Ah, these past few months have carried the bitter scent of lemons. In *Love in the Time of Cholera*, the scent of bitter almonds always reminds him of the fate of thwarted love; when it is my research that runs into walls, it tastes like this bitter scent of lemons.
 
