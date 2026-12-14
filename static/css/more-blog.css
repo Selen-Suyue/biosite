@@ -149,57 +149,46 @@ body.is-post-page:has(#more-blog) #content {
 }
 #more-blog .mo-repo-banner {
   display: flex;
-  align-items: baseline;
-  flex-wrap: nowrap;
-  gap: 8px 10px;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   margin-top: 12px;
   padding: 9px 14px;
   background: var(--rose-bg);
   border: 1px solid var(--rose-line);
   border-radius: 8px;
   font-size: 13.5px;
-  line-height: 1.58;
+  line-height: 1.5;
   color: var(--ink-strong);
 }
-@media (max-width: 640px) {
-  #more-blog .mo-repo-banner {
-    flex-wrap: wrap;
-  }
-}
-.article-entry #more-blog .mo-repo-banner a {
-  color: var(--blue-deep);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: rgba(74, 104, 138, 0.38);
-}
-.article-entry #more-blog .mo-repo-banner a:hover {
-  color: var(--rose-deep);
-  text-decoration-color: var(--rose-deep);
-}
-#more-blog .mo-repo-banner code {
-  font-family: var(--font-mono);
-  font-size: 12.2px;
-  padding: 1px 5px;
-  border-radius: 4px;
-  background: rgba(255, 255, 255, 0.72);
-  border: 1px solid var(--rose-line);
-  color: var(--rose-deep);
-}
-:root[data-theme="dark"] #more-blog .mo-repo-banner code {
-  background: rgba(0, 0, 0, 0.25);
-}
 #more-blog .mo-repo-badge {
+  flex: 0 0 auto;
   display: inline-block;
   font-family: var(--font-mono);
-  font-size: 10.8px;
+  font-size: 11px;
   font-weight: 650;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  padding: 2px 7px;
+  padding: 2px 8px;
   border-radius: 4px;
   background: rgba(202, 111, 111, 0.15);
   color: var(--rose-deep);
   white-space: nowrap;
+}
+.article-entry #more-blog .mo-repo-banner a.mo-repo-link {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-mono);
+  font-size: 12.8px;
+  color: var(--blue-deep);
+  font-weight: 600;
+  word-break: break-all;
+  text-decoration: underline;
+  text-decoration-color: rgba(74, 104, 138, 0.38);
+}
+.article-entry #more-blog .mo-repo-banner a.mo-repo-link:hover {
+  color: var(--rose-deep);
+  text-decoration-color: var(--rose-deep);
 }
 #more-blog .mo-header-top {
   display: flex;
