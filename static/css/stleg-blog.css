@@ -1,4 +1,4 @@
-/* Does Intra-Block Order Matter in Block AttnRes? — Mineral Teal & Warm Terracotta Editorial Styling */
+/* Does Intra-Block Order Matter in Block AttnRes? — Rose, Lavender & Mist-Blue Editorial Styling */
 :root:not([data-theme="dark"]) body.is-post-page:has(#stleg-blog) {
   --site-background: #FFFFFF;
 }
@@ -18,41 +18,37 @@ body.is-post-page:has(#stleg-blog) #content {
 
 #stleg-blog {
   --bg: #FFFFFF;
-  --surface: #F7F9FA;
-  --surface-2: #F1F4F6;
-  --ink: #3E454C;
-  --ink-strong: #1E2429;
-  --muted: #707A82;
-  --sub: #54606A;
-  --line: #E3E8EC;
-  --line-strong: #C9D3DB;
+  --surface: #F7F9FC;
+  --surface-2: #F3F5F9;
+  --ink: #454B52;
+  --ink-strong: #23282D;
+  --muted: #767E86;
+  --sub: #5D6773;
+  --line: #E5E9F0;
+  --line-strong: #CDD5E0;
 
-  /* Distinct Palette: Deep Mineral Teal + Warm Terracotta + Slate Indigo + Neutral Stone */
-  --teal: #1F6E78;
-  --teal-deep: #154E56;
-  --teal-soft: #63A3AC;
-  --teal-bg: #EAF4F5;
-  --teal-line: #BBDCE0;
+  /* Preferred Rose / Lavender / Mist-Blue Palette */
+  --rose: #CA6F6F;
+  --rose-deep: #965C66;
+  --rose-soft: #C89CA3;
+  --rose-bg: #FBF2F3;
+  --rose-line: #E8C5C8;
 
-  --terra: #B86538;
-  --terra-deep: #8A4823;
-  --terra-soft: #D69A76;
-  --terra-bg: #FBF2EC;
-  --terra-line: #E8CBB8;
+  --blue: #5A7FAE;
+  --blue-deep: #4A688A;
+  --blue-soft: #83A1C7;
+  --blue-bg: #F0F4F8;
+  --blue-line: #CFDDF0;
 
-  --rust: #B55246;
-  --rust-deep: #8C3B31;
-  --rust-bg: #FCEEEB;
-  --rust-line: #EBC3BC;
-
-  --indigo: #4A5D8F;
-  --indigo-deep: #36456E;
-  --indigo-bg: #EEF1F8;
-  --indigo-line: #CBD4EA;
+  --lav: #9078A8;
+  --lav-deep: #6E5887;
+  --lav-soft: #AAA1C2;
+  --lav-bg: #F4F1F8;
+  --lav-line: #DDD4EA;
 
   --stone: #6B747E;
-  --stone-soft: #AEB7C0;
-  --stone-bg: #F3F5F7;
+  --stone-soft: #B4BCC6;
+  --stone-bg: #F4F5F7;
 
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Inter", "Segoe UI", sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", Menlo, Consolas, ui-monospace, monospace;
@@ -67,41 +63,37 @@ body.is-post-page:has(#stleg-blog) #content {
 }
 
 :root[data-theme="dark"] #stleg-blog {
-  --bg: #1E2124;
-  --surface: #25292E;
-  --surface-2: #2C3137;
-  --ink: #D2D8DE;
-  --ink-strong: #EFF3F6;
-  --muted: #95A0AA;
-  --sub: #B2BCC5;
-  --line: #343A42;
-  --line-strong: #474F59;
+  --bg: #202226;
+  --surface: #272A30;
+  --surface-2: #2D3138;
+  --ink: #D4D7DC;
+  --ink-strong: #F0F2F5;
+  --muted: #9AA2AD;
+  --sub: #B3BAC3;
+  --line: #343841;
+  --line-strong: #464C58;
 
-  --teal: #4CA6B2;
-  --teal-deep: #8DD0D9;
-  --teal-soft: #3D8892;
-  --teal-bg: #1B2D30;
-  --teal-line: #2C4E54;
+  --rose: #D98484;
+  --rose-deep: #EBB4BD;
+  --rose-soft: #C8949C;
+  --rose-bg: #312326;
+  --rose-line: #5B3A40;
 
-  --terra: #DA895D;
-  --terra-deep: #F0B693;
-  --terra-soft: #B56E49;
-  --terra-bg: #31251E;
-  --terra-line: #573E30;
+  --blue: #7D9EC7;
+  --blue-deep: #A5C3E8;
+  --blue-soft: #83A1C7;
+  --blue-bg: #212B37;
+  --blue-line: #34475E;
 
-  --rust: #DF7B6F;
-  --rust-deep: #F2ABA2;
-  --rust-bg: #342120;
-  --rust-line: #5C3633;
+  --lav: #B29AC8;
+  --lav-deep: #D2C3E5;
+  --lav-soft: #9E8CB2;
+  --lav-bg: #2A2535;
+  --lav-line: #463C59;
 
-  --indigo: #7E93C8;
-  --indigo-deep: #B3C2E8;
-  --indigo-bg: #222838;
-  --indigo-line: #394462;
-
-  --stone: #9AA3AD;
-  --stone-soft: #6C747E;
-  --stone-bg: #272B30;
+  --stone: #9AA2AD;
+  --stone-soft: #6F7783;
+  --stone-bg: #282B32;
 }
 
 #stleg-blog,
@@ -122,18 +114,18 @@ body.is-post-page:has(#stleg-blog) #content {
 }
 
 .article-entry #stleg-blog a {
-  color: var(--teal-deep);
+  color: var(--blue-deep);
   text-decoration: underline;
-  text-decoration-color: rgba(31, 110, 120, 0.36);
+  text-decoration-color: rgba(90, 127, 174, 0.36);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
   border-radius: 3px;
   transition: color 0.14s ease, background-color 0.14s ease, text-decoration-color 0.14s ease;
 }
 .article-entry #stleg-blog a:hover {
-  color: var(--terra-deep);
-  text-decoration-color: var(--terra-deep);
-  background: var(--terra-bg);
+  color: var(--rose-deep);
+  text-decoration-color: var(--rose-deep);
+  background: var(--rose-bg);
 }
 
 #stleg-blog button,
@@ -147,7 +139,7 @@ body.is-post-page:has(#stleg-blog) #content {
   touch-action: manipulation;
 }
 #stleg-blog :is(button, a, select, input, summary):focus-visible {
-  outline: 2px solid var(--teal);
+  outline: 2px solid var(--rose);
   outline-offset: 2px;
 }
 
@@ -175,7 +167,7 @@ body.is-post-page:has(#stleg-blog) #content {
   font-weight: 650;
   letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--teal-deep);
+  color: var(--rose-deep);
 }
 #stleg-blog .sl-lang {
   display: inline-flex;
@@ -198,9 +190,9 @@ body.is-post-page:has(#stleg-blog) #content {
 }
 #stleg-blog .sl-lang button:hover { color: var(--ink-strong); }
 #stleg-blog .sl-lang button[aria-pressed="true"] {
-  background: var(--teal-bg);
-  color: var(--teal-deep);
-  box-shadow: inset 0 0 0 1px var(--teal-line);
+  background: var(--rose-bg);
+  color: var(--rose-deep);
+  box-shadow: inset 0 0 0 1px var(--rose-line);
 }
 
 #stleg-blog .sl-nav {
@@ -233,17 +225,15 @@ body.is-post-page:has(#stleg-blog) #content {
 }
 .article-entry #stleg-blog .sl-nav a:hover,
 .article-entry #stleg-blog .sl-nav a.is-active {
-  background: var(--teal-bg);
-  border-color: var(--teal-line);
-  color: var(--teal-deep);
+  background: var(--rose-bg);
+  border-color: var(--rose-line);
+  color: var(--rose-deep);
 }
 .article-entry #stleg-blog .sl-nav a:hover span,
 .article-entry #stleg-blog .sl-nav a.is-active span {
-  color: var(--teal-deep);
+  color: var(--rose-deep);
 }
-.article-entry #stleg-blog .sl-nav a.is-active {
-  font-weight: 620;
-}
+.article-entry #stleg-blog .sl-nav a.is-active { font-weight: 620; }
 
 /* ==================== Wide Figure Breakout ==================== */
 #stleg-blog .sl-wide {
@@ -308,16 +298,16 @@ body.is-post-page:has(#stleg-blog) #content {
 #stleg-blog .sl-copy > blockquote {
   margin: 1.5em 0 2em;
   padding: 15px 20px;
-  background: var(--teal-bg);
-  border: 1px solid var(--teal-line);
-  border-left: 3.5px solid var(--teal);
+  background: var(--rose-bg);
+  border: 1px solid var(--rose-line);
+  border-left: 3.5px solid var(--rose);
   border-radius: 0 10px 10px 0;
   color: var(--ink);
   font-size: 15.2px;
   line-height: 1.82;
 }
 #stleg-blog .sl-copy > blockquote p { margin: 0; }
-#stleg-blog .sl-copy > blockquote strong { color: var(--teal-deep); }
+#stleg-blog .sl-copy > blockquote strong { color: var(--rose-deep); }
 
 /* Editorial Lists */
 #stleg-blog .sl-copy > ul {
@@ -333,17 +323,20 @@ body.is-post-page:has(#stleg-blog) #content {
   padding: 14px 18px 14px 20px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--teal-soft);
+  border-left: 3px solid var(--blue-soft);
   border-radius: 0 9px 9px 0;
   font-size: 15.4px;
   line-height: 1.8;
 }
 #stleg-blog .sl-copy > ul > li:nth-child(even) {
-  border-left-color: var(--terra-soft);
+  border-left-color: var(--rose-soft);
+}
+#stleg-blog .sl-copy > ul > li:nth-child(3n) {
+  border-left-color: var(--lav-soft);
 }
 #stleg-blog .sl-copy > ul > li p { margin: 0; }
 
-/* Numbered Takeaway Cards */
+/* Numbered Cards */
 #stleg-blog .sl-copy > ol {
   list-style: none;
   counter-reset: sl-conc;
@@ -371,9 +364,9 @@ body.is-post-page:has(#stleg-blog) #content {
   width: 28px;
   height: 28px;
   border-radius: 8px;
-  background: var(--teal-bg);
-  border: 1px solid var(--teal-line);
-  color: var(--teal-deep);
+  background: var(--rose-bg);
+  border: 1px solid var(--rose-line);
+  color: var(--rose-deep);
   font-family: var(--font-mono);
   font-size: 12px;
   font-weight: 700;
@@ -412,24 +405,19 @@ body.is-post-page:has(#stleg-blog) #content {
   padding: 2.5px 8px;
   border-radius: 5px;
   margin-bottom: 7px;
-  background: var(--teal-bg);
-  color: var(--teal-deep);
-  border: 1px solid var(--teal-line);
+  background: var(--blue-bg);
+  color: var(--blue-deep);
+  border: 1px solid var(--blue-line);
 }
-#stleg-blog .sl-tag.terra {
-  background: var(--terra-bg);
-  color: var(--terra-deep);
-  border-color: var(--terra-line);
+#stleg-blog .sl-tag.rose {
+  background: var(--rose-bg);
+  color: var(--rose-deep);
+  border-color: var(--rose-line);
 }
-#stleg-blog .sl-tag.indigo {
-  background: var(--indigo-bg);
-  color: var(--indigo-deep);
-  border-color: var(--indigo-line);
-}
-#stleg-blog .sl-tag.rust {
-  background: var(--rust-bg);
-  color: var(--rust-deep);
-  border-color: var(--rust-line);
+#stleg-blog .sl-tag.lav {
+  background: var(--lav-bg);
+  color: var(--lav-deep);
+  border-color: var(--lav-line);
 }
 #stleg-blog .sl-card h4 {
   margin: 0;
@@ -444,9 +432,7 @@ body.is-post-page:has(#stleg-blog) #content {
   line-height: 1.62;
   color: var(--muted);
 }
-#stleg-blog .sl-card-body {
-  padding: 18px 22px 20px;
-}
+#stleg-blog .sl-card-body { padding: 18px 22px 20px; }
 
 #stleg-blog .sl-controls {
   display: flex;
@@ -474,15 +460,20 @@ body.is-post-page:has(#stleg-blog) #content {
 }
 #stleg-blog .sl-seg button:hover { color: var(--ink-strong); }
 #stleg-blog .sl-seg button[aria-pressed="true"] {
-  background: var(--teal-bg);
-  color: var(--teal-deep);
+  background: var(--blue-bg);
+  color: var(--blue-deep);
   font-weight: 640;
-  box-shadow: inset 0 0 0 1px var(--teal-line);
+  box-shadow: inset 0 0 0 1px var(--blue-line);
 }
-#stleg-blog .sl-seg.terra button[aria-pressed="true"] {
-  background: var(--terra-bg);
-  color: var(--terra-deep);
-  box-shadow: inset 0 0 0 1px var(--terra-line);
+#stleg-blog .sl-seg.rose button[aria-pressed="true"] {
+  background: var(--rose-bg);
+  color: var(--rose-deep);
+  box-shadow: inset 0 0 0 1px var(--rose-line);
+}
+#stleg-blog .sl-seg.lav button[aria-pressed="true"] {
+  background: var(--lav-bg);
+  color: var(--lav-deep);
+  box-shadow: inset 0 0 0 1px var(--lav-line);
 }
 #stleg-blog .sl-btn {
   padding: 6px 12px;
@@ -496,14 +487,14 @@ body.is-post-page:has(#stleg-blog) #content {
   transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 #stleg-blog .sl-btn:hover {
-  background: var(--teal-bg);
-  border-color: var(--teal-line);
-  color: var(--teal-deep);
+  background: var(--lav-bg);
+  border-color: var(--lav-line);
+  color: var(--lav-deep);
 }
 #stleg-blog .sl-btn.active {
-  background: var(--terra-bg);
-  border-color: var(--terra-line);
-  color: var(--terra-deep);
+  background: var(--rose-bg);
+  border-color: var(--rose-line);
+  color: var(--rose-deep);
 }
 
 /* ==================== Interactive Mechanism Widget ==================== */
@@ -559,16 +550,16 @@ body.is-post-page:has(#stleg-blog) #content {
 }
 #stleg-blog .sl-slider-bar input[type="range"] {
   width: 170px;
-  accent-color: var(--teal);
+  accent-color: var(--blue);
   cursor: pointer;
 }
 #stleg-blog .sl-readout {
   margin-left: auto;
   font-family: var(--font-mono);
   font-size: 12.2px;
-  color: var(--teal-deep);
-  background: var(--teal-bg);
-  border: 1px solid var(--teal-line);
+  color: var(--blue-deep);
+  background: var(--blue-bg);
+  border: 1px solid var(--blue-line);
   padding: 3px 9px;
   border-radius: 6px;
 }
@@ -658,8 +649,9 @@ body.is-post-page:has(#stleg-blog) #content {
   color: var(--sub);
   margin-top: 2px;
 }
-#stleg-blog .sl-kpi.good .k-val { color: var(--teal-deep); }
-#stleg-blog .sl-kpi.warn .k-val { color: var(--rust-deep); }
+#stleg-blog .sl-kpi.good .k-val { color: var(--blue-deep); }
+#stleg-blog .sl-kpi.warn .k-val { color: var(--rose-deep); }
+#stleg-blog .sl-kpi.lav .k-val { color: var(--lav-deep); }
 
 #stleg-blog .sl-table-wrap {
   width: 100%;
@@ -697,7 +689,7 @@ body.is-post-page:has(#stleg-blog) #content {
   letter-spacing: 0.01em;
 }
 #stleg-blog table.sl-table tbody tr:last-child td { border-bottom: 0; }
-#stleg-blog table.sl-table tbody tr.is-stleg { background: rgba(31, 110, 120, 0.045); }
+#stleg-blog table.sl-table tbody tr.is-leg { background: rgba(90, 127, 174, 0.055); }
 #stleg-blog table.sl-table tbody tr.is-ref { background: var(--surface); color: var(--sub); }
 #stleg-blog .pill-good {
   display: inline-block;
@@ -706,9 +698,9 @@ body.is-post-page:has(#stleg-blog) #content {
   font-family: var(--font-mono);
   font-size: 12.2px;
   font-weight: 650;
-  background: var(--teal-bg);
-  color: var(--teal-deep);
-  border: 1px solid var(--teal-line);
+  background: var(--blue-bg);
+  color: var(--blue-deep);
+  border: 1px solid var(--blue-line);
 }
 #stleg-blog .pill-bad {
   display: inline-block;
@@ -717,9 +709,9 @@ body.is-post-page:has(#stleg-blog) #content {
   font-family: var(--font-mono);
   font-size: 12.2px;
   font-weight: 650;
-  background: var(--rust-bg);
-  color: var(--rust-deep);
-  border: 1px solid var(--rust-line);
+  background: var(--rose-bg);
+  color: var(--rose-deep);
+  border: 1px solid var(--rose-line);
 }
 #stleg-blog .pill-flat {
   display: inline-block;
@@ -760,13 +752,11 @@ body.is-post-page:has(#stleg-blog) #content {
   font-family: var(--font-mono);
   font-size: 16px;
   font-weight: 600;
-  color: var(--teal-deep);
+  color: var(--rose-deep);
   flex-shrink: 0;
 }
 #stleg-blog details.sl-drawer[open] > summary::after { content: "−"; }
-#stleg-blog details.sl-drawer[open] > summary {
-  border-bottom: 1px solid var(--line);
-}
+#stleg-blog details.sl-drawer[open] > summary { border-bottom: 1px solid var(--line); }
 #stleg-blog .sl-drawer-body {
   padding: 16px 18px;
   background: var(--bg);
@@ -776,7 +766,7 @@ body.is-post-page:has(#stleg-blog) #content {
 #stleg-blog .sl-math-box {
   background: var(--surface);
   border: 1px solid var(--line);
-  border-left: 3px solid var(--teal);
+  border-left: 3px solid var(--lav);
   border-radius: 0 8px 8px 0;
   padding: 14px 16px;
   font-family: var(--font-mono);
@@ -803,7 +793,7 @@ body.is-post-page:has(#stleg-blog) #content {
   font-family: var(--font-mono);
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--teal-deep);
+  color: var(--rose-deep);
 }
 #stleg-blog .sl-refs ol {
   margin: 0;
@@ -834,7 +824,7 @@ body.is-post-page:has(#stleg-blog) #content {
   max-width: 280px;
   padding: 10px 12px;
   border-radius: 9px;
-  background: rgba(26, 33, 39, 0.95);
+  background: rgba(28, 32, 39, 0.95);
   color: #F2F5F8;
   font-size: 12.2px;
   line-height: 1.5;
