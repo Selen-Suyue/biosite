@@ -43,14 +43,27 @@
   };
 
   const NAV_ITEMS = [
-    ['question', '01', '缘起', 'Idea'],
-    ['method', '02', '具体做法', 'Method'],
-    ['proxy', '03', '短训信号', 'Short Runs'],
-    ['results', '04', '全量结果', 'Full Scale'],
-    ['diagnostics', '05', '反证与开销', 'Checks & Cost'],
-    ['takeaways', '06', '几点结论', 'Takeaways'],
+    ['question', '01', '引子', 'Prologue'],
+    ['method', '02', '一阶编码', 'Method'],
+    ['proxy', '03', '早期代理', 'Proxies'],
+    ['results', '04', '全量实测', '240 TPP'],
+    ['diagnostics', '05', '反证与开销', 'Diagnostics'],
+    ['takeaways', '06', '小结', 'Closing'],
   ];
   const nowID = id => id + (lang === 'en' ? '-en' : '');
+
+  function typesetMath(scope) {
+    if (!window.renderMathInElement || !scope) return;
+    window.renderMathInElement(scope, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '$', right: '$', display: false },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
 
   /* ==================== Tooltips & DOM Helpers ==================== */
   function showTip(ev, title, rows) {
@@ -159,14 +172,14 @@
         <div class="sl-readout" data-role="mech-readout"></div>
       </div>
       <p class="sl-caption">${tr(
-        '左图是每个子层在一阶趋势 Lₖ 里分到的权重：靠前的取负、靠后的取正。点「调换前后子层」，原来的和 S 纹丝不动，但趋势 L 和正交分量 R 直接反号。右图是写回可见槽时的旋转：s = 0（初始化 q₀ = 0）时，Y 和原生 Block 的和 S 完全重合。',
-        'Left: weights in the linear trend Lₖ (negative for earlier sublayers, positive for later ones). Clicking "Swap Early ↔ Late" leaves the Block sum S unchanged while flipping L and its orthogonal residual R to −R. Right: norm-preserving turn in the (S, R) plane; at s = 0 (zero-initialized q₀), Y collapses bit-for-bit back to plain Block AttnRes.'
+        '左图为一阶离散 Legendre 权重 wᵢ = 2i − k − 1：较早子层取负、较晚子层取正。点击「调换前后子层」时，零阶和 S 保持不变，一阶矩 L 与正交分量 R 则同步反号。右图为 (S, R) 平面内的保范旋转写入：当 s = 0（对应 q₀ = 0 零初始化）时，输出 Y 精确退化为原生 Block AttnRes 的和向量 S。',
+        'Left: first-order discrete Legendre weights wᵢ = 2i − k − 1 (negative for earlier sublayers, positive for later ones). Reversing sublayer order leaves the Block sum S invariant while flipping L and its orthogonal component R to −R. Right: norm-preserving rotation in the (S, R) plane; at s = 0 (zero-initialized q₀), Y reduces identically to S.'
       )}</p>`;
 
     host.innerHTML = card(
-      tr('图 1 · 做法演示', 'Figure 1 · How It Works'), '',
-      tr('把先后顺序转进原来的单个槽里', 'Folding Order into the Existing Single Slot'),
-      tr('试着拖动门控滑块或调换前后子层，看普通和 S 和 Legendre-Block 写出的 Y 差在哪里。', 'Drag the gate slider or swap sublayer order to compare plain Block sum S against the rotated Legendre-Block vector Y.'),
+      tr('图 1 · 机制示意', 'Figure 1 · Mechanism'), '',
+      tr('块内一阶 Legendre 权重与保范正交旋转', 'Intra-Block First-Order Legendre Weights & Norm-Preserving Rotation'),
+      tr('切换块内子层数 k、反转子层次序或调节标量门 s，观察单槽输出向量 Y 相对求和基线 S 的几何偏转。', 'Vary sublayer count k, reverse sublayer order, or adjust scalar gate s to inspect how the single-slot vector Y rotates relative to the unweighted sum S.'),
       controls, body
     );
     drawMechanismSVGs(host);
@@ -286,29 +299,29 @@
   /* ==================== Math Collapsible Drawer ==================== */
   function renderMath(host) {
     host.innerHTML = `<details class="sl-drawer">
-      <summary>${tr('展开完整更新公式（含零初始化回退说明）', 'Show exact update equations & zero-init fallback')}</summary>
+      <summary>${tr('展开精确递推公式与零初始化回退性质', 'Expand exact recurrence equations & zero-initialization fallback')}</summary>
       <div class="sl-drawer-body">
         <p style="margin-top:0">${tr(
-          '每个块包含 b 个完整 Transformer 层（2b 个子层，Attention 和 FFN 共用同一套写回规则）。读路径完全沿用 Block AttnRes：对词嵌入、已封存块和当前块唯一可见槽做 RMS 归一化点积注意力。写路径在块内只多留两个状态 Sₖ 和 Lₖ（从 S₀ = L₀ = 0 起步）：',
-          'Each block contains b Transformer layers (2b sublayers; Attention and FFN use the same write rule). Reading is identical to Block AttnRes: RMS-normalized dot-product attention over the token embedding, sealed block vectors, and the current block’s single visible slot. Writing keeps two intra-block vectors starting from S₀ = L₀ = 0:'
+          '设每个块含 $b$ 个完整 Transformer 层（共 $2b$ 个子层，Attention 与 FFN 共用同一写入规则）。跨块读取路径完全沿用 Block AttnRes：对词嵌入、已封存块摘要与当前块唯一可见槽位做 RMS 归一化点积注意力。块内写入路径由 $S_0 = L_0 = 0$ 起步，在第 $k$ 个子层按如下步骤更新：',
+          'Each block spans $b$ Transformer layers ($2b$ sublayers; Attention and FFN share the same write rule). Cross-block reading follows Block AttnRes unchanged via RMS-normalized dot-product attention over the token embedding, sealed block summaries, and the current block’s single visible slot. Intra-block writing starts from $S_0 = L_0 = 0$ and updates at sublayer $k$ as:'
         )}</p>
         <div class="sl-math-box">
-Sₖ = Sₖ₋₁ + xₖ<br>
-Lₖ = Lₖ₋₁ + (k − 1)·xₖ − Sₖ₋₁  =  ∑ᵢ₌₁ᵏ (2i − k − 1)·xᵢ<br>
-Y₁ = x₁  ;  for k ≥ 2:<br>
-M  = √(3 / (k² − 1)) · Lₖ<br>
-D  = max(mean(Sₖ²) + 10⁻⁶, mean(M²))<br>
-β  = mean(Sₖ · M) / D ,   R = M − β·Sₖ<br>
-η  = mean(M²) / D − β²<br>
-p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
-<strong>Yₖ = √(1 − η·s²) · Sₖ + s · R</strong>
+$$
+\\begin{aligned}
+S_k &= S_{k-1} + x_k, \\qquad L_k = L_{k-1} + (k - 1)x_k - S_{k-1} = \\sum_{i=1}^{k}(2i - k - 1)x_i, \\\\
+M &= \\sqrt{\\frac{3}{k^2 - 1}}\\, L_k \\quad (k \\ge 2,\\; Y_1 = x_1), \\qquad D = \\max\\!\\big(\\operatorname{mean}(S_k^2) + 10^{-6},\\; \\operatorname{mean}(M^2)\\big), \\\\
+\\beta &= \\frac{\\operatorname{mean}(S_k \\odot M)}{D}, \\qquad R = M - \\beta S_k, \\qquad \\eta = \\frac{\\operatorname{mean}(M^2)}{D} - \\beta^2, \\\\
+p &= \\sqrt{\\frac{512}{d}}\\, q_0, \\qquad g = p^\\top (S_k + R), \\qquad s = \\frac{g}{\\sqrt{D + 2g^2}}, \\qquad Y_k = \\sqrt{1 - \\eta s^2}\\, S_k + s R.
+\\end{aligned}
+$$
         </div>
         <p style="margin-bottom:0">${tr(
-          'mean 全部沿通道维 d 计算。Yₖ 直接覆盖当前块的可见槽；块封存时只留下最后一个 Y，清空 S 和 L。因为第 0 个子层只读词嵌入这一个槽（softmax 恒为 1），原生 Block 里 q₀ 本身就不起作用；拿它来做共享门控方向并零初始化，参数量就和原生 Block 完全相等，第 0 步的前向和 logits 也逐位一致。',
-          'All means run over channel dimension d. Yₖ overwrites the current block’s visible slot; once sealed, only the final Y is kept and S, L are cleared. Because sublayer 0 only reads the single embedding slot (softmax ≡ 1), its query q₀ sits idle in standard Block AttnRes; recycling zero-initialized q₀ keeps parameter counts identical and makes step-0 activations and logits bit-identical to Block AttnRes.'
+          '其中 $\\operatorname{mean}(\\cdot)$ 均沿隐藏维 $d$ 求平均。$Y_k$ 直接覆盖当前块的可见槽位；块封存时仅保留 $Y_{2b}$ 并释放 $(S, L)$。由于第 0 个子层仅读取词嵌入单一槽位（单元素 Softmax 恒为 $1$），原生 Block AttnRes 中的 $q_0$ 恒无梯度；复用零初始化的 $q_0$ 使整网参数量完全不变，并在第 0 步精确退回基线（$s = 0 \\Rightarrow Y_k = S_k$）。',
+          'Here $\\operatorname{mean}(\\cdot)$ averages across hidden dimension $d$. $Y_k$ overwrites the current block’s visible slot; upon sealing the block, only $Y_{2b}$ is retained and $(S, L)$ are freed. Because sublayer 0 attends over the single embedding slot (1-element Softmax $\\equiv 1$), $q_0$ receives zero gradient in standard Block AttnRes; recycling zero-initialized $q_0$ keeps parameter counts identical and yields bit-exact baseline equivalence at step 0 ($s = 0 \\Rightarrow Y_k = S_k$).'
         )}</p>
       </div>
     </details>`;
+    typesetMath(host);
   }
 
   /* ==================== Figure 2: Short-Horizon & Narrow Proxy ==================== */
@@ -339,14 +352,14 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
         </div>
       </div>
       <p class="sl-caption">${tr(
-        'ΔBPB = Legendre-Block − 同种子 Block AttnRes，落在 0 以下（蓝底区）代表更好。左图：400 步时 26/27 组领先，8L 粗块拉开到 −0.026 至 −0.039，但 200→400 步之间已有 24/27 组优势在往回缩（均值少掉 29.6%）。右图：缩宽 32 层模型在 60 TPP 掉到零线上方后，120–240 TPP 又双种子回到了零线以下。',
-        'ΔBPB = Legendre-Block − matched-seed Block AttnRes (below 0 / blue zone favors Legendre-Block). Left: 26/27 pairs lead at 400 steps, led by 8L blocks (−0.026 to −0.039), though 24/27 already shrink between steps 200 and 400 (−29.6% mean). Right: a narrow 32L proxy dips above zero at 60 TPP before rebounding to a 2/2 win from 120 through 240 TPP.'
+        'ΔBPB = Legendre-Block − 同种子 Block AttnRes（零线下方蓝色区域代表 Legendre-Block 更优）。左图：第 400 步时 26/27 对占优，8L 粗块降幅达 −0.026 至 −0.039，但第 200→400 步间已有 24/27 对领先幅度收窄（均值衰减 29.6%）。右图：缩宽 32 层代理在 60 TPP 短暂回落至零线上方后，于 120–240 TPP 退火阶段双种子重新回到负值区间。',
+        'ΔBPB = Legendre-Block − matched-seed Block AttnRes (below zero / blue region favors Legendre-Block). Left: 26/27 pairs lead at step 400—led by 8L blocks (−0.026 to −0.039)—though 24/27 already contract between steps 200 and 400 (−29.6% mean). Right: the narrow 32L proxy rises briefly above zero at 60 TPP before returning below zero across both seeds from 120 to 240 TPP.'
       )}</p>`;
 
     host.innerHTML = card(
-      tr('图 2 · 训前对照', 'Figure 2 · Pre-Scale Checks'), 'lav',
-      tr('短训和缩宽代理都偏向 Legendre-Block', 'Both Short Runs and the Narrow Proxy Favored Legendre-Block'),
-      tr('左图能看到 200→400 步领先在收窄，但右图后段的双种子反弹让人很难不把正式实验跑完。', 'The left panel already shows margins shrinking from step 200 to 400, yet the late rebound on the right made full-scale testing hard to skip.'),
+      tr('图 2 · 训前代理实验', 'Figure 2 · Pre-Scale Proxies'), 'lav',
+      tr('全宽 400 步扫描与缩宽 240 TPP 代理均给出正向信号', 'Full-Width 400-Step Sweep & Narrow 240-TPP Proxy Both Favored Legendre-Block'),
+      tr('左图已显现 200→400 步的领先衰减斜率，而右图退火后段的双种子回弹则构成了继续放大验证的主要依据。', 'The left panel already hints at margin decay from step 200 to 400, whereas the late-decay rebound on the right motivated running the full 3×3 scaling grid.'),
       controls, body
     );
     drawProxySVGs(host);
@@ -456,9 +469,9 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
 
     const r60 = rows.find(r => r.tpp === 60);
     if (r60) {
-      svg2.appendChild(haloText({ x: xMap2(60) + (st.narrowView === 'late' ? 8 : 0), y: yMap2(r60.s2) - 8, 'text-anchor': st.narrowView === 'late' ? 'start' : 'middle', fill: p.roseDeep, 'font-size': 10.5, 'font-weight': 650 }, tr('60 TPP 双败', '60 TPP dip'), p.surface));
+      svg2.appendChild(haloText({ x: xMap2(60) + (st.narrowView === 'late' ? 8 : 0), y: yMap2(r60.s2) - 8, 'text-anchor': st.narrowView === 'late' ? 'start' : 'middle', fill: p.roseDeep, 'font-size': 10.5, 'font-weight': 650 }, tr('60 TPP 回落', '60 TPP crossover'), p.surface));
     }
-    svg2.appendChild(haloText({ x: xMap2(240) - 4, y: H - pad.b - 8, 'text-anchor': 'end', fill: p.blueDeep, 'font-size': 10.5, 'font-weight': 700 }, tr('120–240 TPP 双胜', '120–240 TPP 2/2 wins'), p.surface));
+    svg2.appendChild(haloText({ x: xMap2(240) - 4, y: H - pad.b - 8, 'text-anchor': 'end', fill: p.blueDeep, 'font-size': 10.5, 'font-weight': 700 }, tr('120–240 TPP 双种子占优', '120–240 TPP 2/2 lead'), p.surface));
     nHost.replaceChildren(svg2);
     nLeg.innerHTML = `
       <span><i style="background:${p.blue}"></i>${tr('种子 1（实线）', 'Seed 1 (solid)')}</span>
@@ -511,13 +524,13 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
       : buildFullTable(st.scale);
 
     host.innerHTML = card(
-      tr('图 3 · 全量 3×3 结果', 'Figure 3 · Full 3×3 Results'), '',
-      tr('跑满 240 TPP 后，9 个格子的真实成绩单', 'The Full 240 TPP Scorecard Across All 9 Cells'),
-      tr('S0 (154M / 12.3B tok)、S1 (250M / 29.3B tok)、S2 (381M / 54.4B tok)，每格和同块长 Block AttnRes 严格配对。', 'S0 (154M / 12.3B tok), S1 (250M / 29.3B tok), S2 (381M / 54.4B tok), paired against Block, Full, and Standard Residual.'),
+      tr('图 3 · 全规模 3×3 矩阵', 'Figure 3 · Full 3×3 Scaling Matrix'), '',
+      tr('240 TPP 终评：九格配对 ΔBPB 与 ΔCORE 总览', '240-TPP Final Evaluation: Paired ΔBPB & ΔCORE Across All Nine Cells'),
+      tr('S0 (154M / 12.3B tok)、S1 (250M / 29.3B tok)、S2 (381M / 54.4B tok)，每格与同块长 Block AttnRes、Full AttnRes 及 Standard Residual 同场配对。', 'S0 (154M / 12.3B tok), S1 (250M / 29.3B tok), and S2 (381M / 54.4B tok), paired against same-block Block AttnRes, Full AttnRes, and Standard Residual.'),
       controls,
       kpis + viewBody + `<p class="sl-caption">${tr(
-        '蓝色表示 Legendre-Block 优于同格 Block，豆沙红表示落后；悬停任意格子可看与 Full AttnRes、Standard Residual 的完整对比，也可切到表格看全部原值和吞吐。',
-        'Blue marks cells where Legendre-Block beats same-block Block AttnRes; dusty rose marks regressions. Hover any cell for exact comparisons against Full and Standard Residual, or switch to the table for raw numbers.'
+        '雾霾蓝格表示 Legendre-Block 优于同块长 Block AttnRes，豆沙红格表示退化；悬停任意单元格可查看与 Full AttnRes、Standard Residual 的完整数值对比，亦可切换至「完整数值表」查阅绝对指标与 8×H200 吞吐。',
+        'Mist-blue cells mark gains over matched-granularity Block AttnRes; dusty-rose cells mark regressions. Hover any cell for exact comparisons against Full AttnRes and Standard Residual, or switch to Full Table for raw metrics and 8×H200 throughput.'
       )}</p>`
     );
     if (st.view === 'heatmap') drawHeatmaps(host);
@@ -647,11 +660,11 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
       }</p>`;
 
     host.innerHTML = card(
-      tr('图 4 · 短训与全量对照', 'Figure 4 · Short vs. Full Scale'), 'rose',
+      tr('图 4 · 尺度收敛对比', 'Figure 4 · Horizon Convergence'), 'rose',
       st.tab === 'inversion'
-        ? tr('400 步的领先，到了 240 TPP 还剩多少？', 'How Much of the 400-Step Lead Survives to 240 TPP?')
-        : tr('正式训练中段到终点的 ΔBPB 走势', 'How ΔBPB Moves from Mid-Training to the Finish'),
-      tr('可以切到「训练中段变化」，看看各格是不是早在中途就分出了胜负。', 'Switch tabs to check whether cells already separated by mid-training.'),
+        ? tr('从 400 步到 240 TPP：早期块内次序红利的收缩轨迹', 'From 400 Steps to 240 TPP: Contraction of Early Ordering Gains')
+        : tr('240 TPP 训练中后段 ΔBPB 演化轨迹', 'Mid-to-Final ΔBPB Trajectories Along 240-TPP Pretraining'),
+      tr('切换至「训练中段变化」可核验各配置在中途等量评测点是否已确立最终分化格局。', 'Switch to Mid-to-Final Path to verify that cell-level ordering was already established by mid-training checkpoints.'),
       controls, body
     );
     drawRealitySVG(host);
@@ -803,18 +816,18 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
     ].join('');
 
     const capMap = {
-      pareto: tr('横轴是 8×H200 吞吐（越靠右越快），纵轴是全量 BPB（越靠下越好）；右下角最划算。S2-2L 的 Legendre-Block 比 Full AttnRes 更快也更低，但在 S1 三档上全线落在 Block 的左上方。',
-                 'Horizontal axis: 8×H200 training throughput (further right is faster). Vertical axis: full validation BPB (lower is better; bottom-right wins). At S2-2L, Legendre-Block edges under Full AttnRes at +52% speed, while Block dominates across S1.'),
-      shuffle: tr('保持参数量和每个前缀的权重集合完全一致，只打乱权重分配给哪个子层（120 步配对）。四组 2L 短块全是乱序赢，只有 S2-8L 粗块是有序赢。',
-                  'Keeping exact parameter count and weight multiset fixed while permuting which sublayer gets which weight (120 full-width steps). Scrambled weights beat ordered weights in all 4 short-block (2L) pairs; only S2-8L favors ordered.'),
-      fusion: tr('单张 80 GB GPU 完整训练步实测（第 4–10 步中位数）。融合内核把步时压掉 31.6%、显存压掉 15.1%，但比原生 Block 还是多出 +4.68% 步时和 +8.24% 显存。',
-                 'Single 80 GB GPU full training step (median of steps 4–10). Fusion cuts −31.6% step time and −15.1% memory vs. eager PyTorch, yet still costs +4.68% median step time and +8.24% memory over Block AttnRes.'),
+      pareto: tr('横轴为 8×H200 实测训练吞吐（向右更快），纵轴为 6 源全量验证 BPB（向下更优；右下角为帕累托前沿）。S2-2L 上 Legendre-Block 在快于 Full AttnRes 52% 的同时小幅压低了 BPB，但在 S1 三档上全线位于原生 Block 的左上方。',
+                 'Horizontal axis: measured 8×H200 training throughput (right is faster). Vertical axis: 6-source full validation BPB (down is lower; bottom-right forms the Pareto frontier). At S2-2L, Legendre-Block edges under Full AttnRes at +52% higher speed, whereas plain Block dominates across S1.'),
+      shuffle: tr('保持零新增参数与每个前缀的权重集合 {2i − k − 1} 不变，仅按固定置换打乱权重与子层的对应关系（全宽 120 步配对对照）。4 组 2L 短块测试中乱序权重全部优于单调 Legendre 权重，仅 16 子层粗块 S2-8L 上单调次序占优。',
+                  'Holding zero extra parameters and the prefix weight multiset {2i − k − 1} fixed while permuting weight-to-sublayer assignment (120 full-width steps). Permuted weights outperform monotone Legendre weights across all 4 short-block (2L) pairs; only coarse 16-sublayer S2-8L favors monotone order.'),
+      fusion: tr('单张 80 GB GPU 完整前反向训练步微基准（第 4–10 步中位数）。定制融合内核较朴素 PyTorch 实现削减 31.6% 步时与 15.1% 峰值显存，但相对原生 Block AttnRes 仍保留 +4.68% 中位步时与 +8.24% 显存增量。',
+                 'Single 80 GB GPU full training-step microbenchmark (median of steps 4–10). Custom kernel fusion cuts 31.6% step time and 15.1% peak memory relative to eager PyTorch, leaving a residual +4.68% median step-time and +8.24% memory overhead over plain Block AttnRes.'),
     };
 
     host.innerHTML = card(
-      tr('图 5 · 乱序反证与速度账', 'Figure 5 · Checks & Runtime Cost'), 'lav',
-      tr('效果值不值这点开销？收益又是不是顺序带来的？', 'Does the Speed Trade-off Pay Off—and Did Order Actually Cause It?'),
-      tr('切换标签查看吞吐-质量前沿、120 步打乱顺序实验以及融合内核实测。', 'Switch tabs to inspect the speed–BPB frontier, 120-step order-shuffle test, and fused kernel microbenchmarks.'),
+      tr('图 5 · 结构反证与系统开销', 'Figure 5 · Counterfactual & Systems Cost'), 'lav',
+      tr('吞吐–BPB 帕累托前沿、等权集乱序反证与融合微基准', 'Throughput–BPB Frontier, Permutation Counterfactual & Fusion Microbenchmarks'),
+      tr('切换上方标签可分别核查 8×H200 帕累托效率、120 步权重置换对照与单卡内核融合开销。', 'Switch tabs to examine 8×H200 Pareto efficiency, the 120-step weight-permutation control, and single-GPU fused kernel overhead.'),
       controls,
       `<div class="sl-svg-host" data-role="cost-svg"></div><div class="sl-legend" data-role="cost-legend"></div><p class="sl-caption">${capMap[st.tab]}</p>`
     );
@@ -1092,6 +1105,7 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
     if (kicker) kicker.textContent = tr('研究笔记 · Yue Su, Guian Fang', 'Research Note · Yue Su, Guian Fang');
     buildNav();
     renderAll();
+    typesetMath(copy);
     if (updateUrl && window.history && window.history.replaceState) {
       const u = new URL(window.location.href);
       u.searchParams.set('lang', lang);
@@ -1125,4 +1139,5 @@ p  = √(512 / d) · q₀ ,   g = pᵀ(Sₖ + R) ,   s = g / √(D + 2g²)<br>
 
   const urlLang = new URLSearchParams(window.location.search).get('lang');
   setLang(urlLang === 'zh' ? 'zh' : 'en', false);
+  window.addEventListener('load', () => typesetMath(root), { once: true });
 })();

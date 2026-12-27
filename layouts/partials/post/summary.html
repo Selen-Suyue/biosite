@@ -2,16 +2,19 @@
 {{- if in (.Params.tags | default (slice)) "kindred" -}}
   {{- $content = replaceRE `(?s)^\s*<h1[^>]*>.*?</h1>` "" $content -}}
 {{- end -}}
-{{- if and .Params.summary (strings.Contains $content `id="stleg-blog"`) -}}
-  {{- return (.Params.summary | plainify | strings.TrimSpace) -}}
-{{- end -}}
-{{- if or (strings.Contains $content `class="msr-root"`) (strings.Contains $content `class="fs-root"`) (strings.Contains $content `id="stleg-blog"`) -}}
+{{- if strings.Contains $content `id="stleg-blog"` -}}
+  {{- $parts := split $content `<div class="sl-copy" lang="en"` -}}
+  {{- if gt (len $parts) 1 -}}
+    {{- $content = printf `<div class="sl-copy" lang="en"%s` (index $parts 1) -}}
+    {{- $content = replaceRE `(?s)^<div[^>]*>\s*<h2[^>]*>.*?</h2>` "" $content -}}
+  {{- end -}}
+{{- else if or (strings.Contains $content `class="msr-root"`) (strings.Contains $content `class="fs-root"`) -}}
   {{- $content = replaceRE `(?s)^.*?</header>` "" $content -}}
 {{- end -}}
 {{- $content = replaceRE `(?s)<script\b[^>]*>.*?</script>` " " $content -}}
 {{- $content = replaceRE `(?s)<style\b[^>]*>.*?</style>` " " $content -}}
 {{- $content = replaceRE `(?i)</(?:p|div|li|blockquote|h[1-6]|section)>|<br\s*/?>` " " $content -}}
-{{- $text := $content | plainify | htmlUnescape | replaceRE `\s+` " " | strings.TrimSpace -}}
+{{- $text := $content | plainify | htmlUnescape | replaceRE `\$+` "" | replaceRE `\s+` " " | strings.TrimSpace -}}
 {{- $head := $text | truncate 80 -}}
 {{- $limit := cond (gt (len (findRE `\p{Han}` $head)) 0) 100 180 -}}
 {{- return ($text | truncate $limit) -}}

@@ -768,13 +768,21 @@ body.is-post-page:has(#stleg-blog) #content {
   border: 1px solid var(--line);
   border-left: 3px solid var(--lav);
   border-radius: 0 8px 8px 0;
-  padding: 14px 16px;
-  font-family: var(--font-mono);
-  font-size: 13.4px;
-  line-height: 1.9;
+  padding: 12px 16px;
   color: var(--ink-strong);
   overflow-x: auto;
+  overflow-y: hidden;
   margin: 10px 0 14px;
+}
+#stleg-blog .sl-math-box .katex-display {
+  margin: 0.25em 0;
+}
+#stleg-blog .sl-copy > .katex-display,
+#stleg-blog .sl-copy p > .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 0;
+  margin: 1.05em 0;
 }
 
 /* ==================== References & Credits Footer ==================== */
