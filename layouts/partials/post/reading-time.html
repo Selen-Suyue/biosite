@@ -69,7 +69,19 @@
   {{- end -}}
   {{- $figCount = len (findRE `data-figure="(?:kernels|results|trend|probes|gr|phase|clusters|intervention)"` $scope) -}}
 
-{{- /* 4. Standard Markdown post */ -}}
+{{- /* 4. Bilingual STLeg shortcode (sl-copy) */ -}}
+{{- else if strings.Contains $raw `class="sl-copy"` -}}
+  {{- $parts := split $raw `<div class="sl-copy" lang="en"` -}}
+  {{- if eq $lang "en" -}}
+    {{- if gt (len $parts) 1 -}}
+      {{- $scope = index $parts 1 -}}
+    {{- end -}}
+  {{- else -}}
+    {{- $scope = index $parts 0 -}}
+  {{- end -}}
+  {{- $figCount = len (findRE `data-figure="(?:mechanism|proxy|matrix|reality|cost)"` $scope) -}}
+
+{{- /* 5. Standard Markdown post */ -}}
 {{- else -}}
   {{- $imgCount = len (findRE `<img\b` $scope) -}}
 {{- end -}}
@@ -87,7 +99,7 @@
 {{- $enWords := len (findRE `[A-Za-z]{2,}(?:['’-][A-Za-z]+)*` $text) -}}
 
 {{- $tags := $page.Params.tags | default (slice) -}}
-{{- $isResearch := or (in $tags "Research") (strings.Contains $raw "fs-root") (strings.Contains $raw "msr-root") (strings.Contains $raw "more-blog") -}}
+{{- $isResearch := or (in $tags "Research") (strings.Contains $raw "fs-root") (strings.Contains $raw "msr-root") (strings.Contains $raw "more-blog") (strings.Contains $raw "stleg-blog") -}}
 {{- $isMostlyCJK := gt $cjkCount (mul $enWords 2) -}}
 
 {{- $cjkRate := cond $isResearch 420.0 500.0 -}}

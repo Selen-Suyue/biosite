@@ -1,0 +1,23 @@
+{{- $text := split .Inner "@@english@@" -}}
+<link rel="stylesheet" href="{{ partial "site-asset.html" "site-css/stleg-blog.css" }}">
+<div id="stleg-blog">
+  <header class="sl-header">
+    <div class="sl-header-top">
+      <div class="sl-kicker" id="sl-kicker">Research Note · Depth Residuals</div>
+      <div class="sl-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh" aria-pressed="false">中文</button>
+      </div>
+    </div>
+    <nav class="sl-nav" id="sl-nav" aria-label="Contents"></nav>
+  </header>
+  {{- range $i, $lang := slice "zh" "en" -}}
+    <div class="sl-copy" lang="{{ $lang }}" {{ if eq $lang "zh" }}hidden{{ end }}>
+      {{- $body := $.Page.RenderString (dict "display" "block") (index $text $i) -}}
+      {{- $body | replaceRE `<p>@@(mechanism|proxy|matrix|reality|cost)@@</p>` `<div class="sl-wide"><div class="sl-slot" data-figure="$1"></div></div>` | replaceRE `<p>@@([a-z]+)@@</p>` `<div class="sl-slot" data-figure="$1"></div>` | safeHTML -}}
+    </div>
+  {{- end -}}
+  <script id="stleg-data" type="application/json">{{ (resources.Get "stleg/experiments.json").Content | safeJS }}</script>
+  <div class="sl-tooltip" id="sl-tip" role="tooltip"></div>
+</div>
+<script src="{{ partial "site-asset.html" "site-js/stleg-blog.js" }}" defer></script>
